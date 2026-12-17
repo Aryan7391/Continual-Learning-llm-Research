@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>Continual Learning in Large Language Models — Aryan Chand (Aryan7391)</title>
+  <meta name="title" content="Continual Learning in Large Language Models — Aryan Chand (Aryan7391)" />
+  <meta name="description" content="Phase 1 mechanistic interpretability validation on GPT-2-small's IOI circuit across 150 counterbalanced prompts. Exploring causal component localization for selective, low-forgetting LLM updates." />
+  <meta name="keywords" content="Continual Learning, Large Language Models, Mechanistic Interpretability, Activation Patching, GPT-2, IOI Circuit, Catastrophic Forgetting, Model Editing, TransformerLens, Aryan Chand" />
+  <meta name="author" content="Aryan Chand (Aryan7391)" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FAF9F5" />
+  <link rel="canonical" href="https://continual-learning-llm-7391.vercel.app/" />
+
+  <!-- Favicon (PAT-AI logo) -->
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon-dark.png" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://continual-learning-llm-7391.vercel.app/" />
+  <meta property="og:site_name" content="Continual Learning in LLMs — Aryan7391" />
+  <meta property="og:title" content="Continual Learning in Large Language Models — Phase 1: IOI Circuit Validation" />
+  <meta property="og:description" content="Causally locating GPT-2-small attention heads via activation patching across 150 counterbalanced IOI prompts (Analyzer → Modifier → Monitor → Rollback)." />
+  <meta property="og:image" content="https://continual-learning-llm-7391.vercel.app/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:author" content="Aryan Chand" />
+  <meta property="article:published_time" content="2026-12-17" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://continual-learning-llm-7391.vercel.app/" />
+  <meta name="twitter:title" content="Continual Learning in Large Language Models — Phase 1: GPT-2 IOI Circuit Validation" />
+  <meta name="twitter:description" content="Causal component localization via activation patching on GPT-2-small (150 counterbalanced IOI prompts)." />
+  <meta name="twitter:image" content="https://continual-learning-llm-7391.vercel.app/og-preview.png" />
+
+  <!-- Structured Data (Google Search / ScholarlyArticle) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Continual Learning in Large Language Models: Causal Identification of Behaviour-Associated Components",
+    "description": "Phase 1 validation of causal activation patching on GPT-2-small's Indirect Object Identification (IOI) circuit across 150 counterbalanced prompts, establishing a foundation for selective model updating.",
+    "url": "https://continual-learning-llm-7391.vercel.app/",
+    "datePublished": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Aryan Chand",
+      "alternateName": "Aryan7391",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Birla Global University"
+      }
+    },
+    "keywords": [
+      "Continual Learning",
+      "Mechanistic Interpretability",
+      "Activation Patching",
+      "GPT-2-small",
+      "Indirect Object Identification",
+      "Model Editing"
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Source Serif 4, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #FAF9F5;
+      color: #141413;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Heatmap 12x12 grid & cell styling (explicit rules independent of arbitrary-class escaping) */
+    #heatmapGrid,
+    .hm-axis-grid {
+      display: grid;
+      grid-template-columns: 22px repeat(12, minmax(0, 1fr));
+      gap: 3px;
+      align-items: center;
+    }
+
+    .hm-cell {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      min-height: 16px;
+      padding: 0;
+      border: 1px solid rgba(217, 214, 204, 0.7);
+      border-radius: 2px;
+      transition: transform 120ms ease, outline-color 120ms ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .hm-cell:hover {
+      transform: scale(1.16);
+      z-index: 20;
+      outline: 2px solid #141413;
+      border-radius: 2px;
+    }
+
+    .hm-cell.hm-active {
+      transform: scale(1.18);
+      z-index: 25;
+      outline: 2px solid #141413;
+      outline-offset: 1px;
+      border-radius: 2px;
+      animation: hmPulse 1.1s ease-out;
+    }
+
+    @keyframes hmPulse {
+      0% { box-shadow: 0 0 0 0 rgba(20, 20, 19, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(20, 20, 19, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(20, 20, 19, 0); }
+    }
+
+    /* Table row active highlight */
+    .head-row {
+      transition: background-color 140ms ease;
+      cursor: pointer;
+    }
+
+    .head-row:hover {
+      background-color: #F6F4ED;
+    }
+
+    .head-row.row-active {
+      background-color: #EDE9DC;
+    }
+
+    /* Custom subtle scrollbar for code block */
+    pre::-webkit-scrollbar {
+      height: 6px;
+    }
+    pre::-webkit-scrollbar-track {
+      background: #F0EEE6;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #C9C5B9;
+      border-radius: 3px;
+    }
+
+    /* Print-ready academic handout styling */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #141413 !important;
+        font-size: 10.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+      section {
+        padding-top: 18px !important;
+        padding-bottom: 18px !important;
+      }
+      .bg-oat, .bg-oat-soft, .bg-ivory {
+        background-color: #FAF9F5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hm-cell {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+    }
+  </style>
+
+  <!-- Tailwind CSS (compiled with Tailwind CLI v3.4.17, minified) -->
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pin-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pin-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.invisible{visibility:hidden}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-30{z-index:30}.z-40{z-index:40}.col-span-2{grid-column:span 2/span 2}.-mx-2{margin-left:-.5rem;margin-right:-.5rem}.mx-1\.5{margin-left:.375rem;margin-right:.375rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-1\.5{height:.375rem}.h-12{height:3rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-full{height:100%}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-2{width:.5rem}.w-20{width:5rem}.w-36{width:9rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-\[230px\]{max-width:230px}.max-w-\[68px\]{max-width:68px}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-rotate-90{--tw-rotate:-90deg}.-rotate-90,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-default{cursor:default}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[22px_repeat\(12\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:22px repeat(12,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-\[3px\]{gap:3px}.gap-px{gap:1px}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-hairline>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(217 214 204/var(--tw-divide-opacity,1))}.divide-hairline\/70>:not([hidden])~:not([hidden]){border-color:hsla(46,15%,83%,.7)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-hairline{--tw-border-opacity:1;border-color:rgb(217 214 204/var(--tw-border-opacity,1))}.border-hairline\/60{border-color:hsla(46,15%,83%,.6)}.border-ink{--tw-border-opacity:1;border-color:rgb(20 20 19/var(--tw-border-opacity,1))}.border-ink\/40{border-color:rgba(20,20,19,.4)}.border-ink\/45{border-color:rgba(20,20,19,.45)}.border-ivory\/20{border-color:hsla(48,33%,97%,.2)}.border-sage\/35{border-color:rgba(77,119,78,.35)}.bg-dusty-blue{--tw-bg-opacity:1;background-color:rgb(58 118 168/var(--tw-bg-opacity,1))}.bg-dusty-blue\/15{background-color:rgba(58,118,168,.15)}.bg-hairline{--tw-bg-opacity:1;background-color:rgb(217 214 204/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(20 20 19/var(--tw-bg-opacity,1))}.bg-ivory{--tw-bg-opacity:1;background-color:rgb(250 249 245/var(--tw-bg-opacity,1))}.bg-ivory\/40{background-color:hsla(48,33%,97%,.4)}.bg-ivory\/70{background-color:hsla(48,33%,97%,.7)}.bg-ivory\/95{background-color:hsla(48,33%,97%,.95)}.bg-oat{--tw-bg-opacity:1;background-color:rgb(240 238 230/var(--tw-bg-opacity,1))}.bg-oat-soft{--tw-bg-opacity:1;background-color:rgb(246 244 237/var(--tw-bg-opacity,1))}.bg-oat-soft\/70{background-color:hsla(47,33%,95%,.7)}.bg-sage{--tw-bg-opacity:1;background-color:rgb(77 119 78/var(--tw-bg-opacity,1))}.bg-sage\/10{background-color:rgba(77,119,78,.1)}.bg-sage\/15{background-color:rgba(77,119,78,.15)}.bg-terracotta{--tw-bg-opacity:1;background-color:rgb(200 90 63/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-2\.5{padding-bottom:.625rem}.pl-2{padding-left:.5rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-1{padding-right:.25rem}.pr-2{padding-right:.5rem}.pr-4{padding-right:1rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,monospace}.font-sans{font-family:Inter,system-ui,-apple-system,sans-serif}.font-serif{font-family:"Source Serif 4",Georgia,Cambria,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.08\]{line-height:1.08}.leading-\[1\.65\]{line-height:1.65}.leading-\[1\.68\]{line-height:1.68}.leading-\[1\.6\]{line-height:1.6}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[0\.08em\]{letter-spacing:.08em}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-dusty-blue{--tw-text-opacity:1;color:rgb(58 118 168/var(--tw-text-opacity,1))}.text-hairline{--tw-text-opacity:1;color:rgb(217 214 204/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(20 20 19/var(--tw-text-opacity,1))}.text-ink-muted{--tw-text-opacity:1;color:rgb(94 93 89/var(--tw-text-opacity,1))}.text-ink-subtle{--tw-text-opacity:1;color:rgb(122 120 114/var(--tw-text-opacity,1))}.text-ink\/90{color:rgba(20,20,19,.9)}.text-ivory{--tw-text-opacity:1;color:rgb(250 249 245/var(--tw-text-opacity,1))}.text-ivory\/75{color:hsla(48,33%,97%,.75)}.text-ivory\/95{color:hsla(48,33%,97%,.95)}.text-sage{--tw-text-opacity:1;color:rgb(77 119 78/var(--tw-text-opacity,1))}.text-terracotta{--tw-text-opacity:1;color:rgb(200 90 63/var(--tw-text-opacity,1))}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-oat ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(240 238 230/var(--tw-bg-opacity,1))}.selection\:bg-oat ::selection{--tw-bg-opacity:1;background-color:rgb(240 238 230/var(--tw-bg-opacity,1))}.selection\:text-ink ::-moz-selection{--tw-text-opacity:1;color:rgb(20 20 19/var(--tw-text-opacity,1))}.selection\:text-ink ::selection{--tw-text-opacity:1;color:rgb(20 20 19/var(--tw-text-opacity,1))}.selection\:bg-oat::-moz-selection{--tw-bg-opacity:1;background-color:rgb(240 238 230/var(--tw-bg-opacity,1))}.selection\:bg-oat::selection{--tw-bg-opacity:1;background-color:rgb(240 238 230/var(--tw-bg-opacity,1))}.selection\:text-ink::-moz-selection{--tw-text-opacity:1;color:rgb(20 20 19/var(--tw-text-opacity,1))}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(20 20 19/var(--tw-text-opacity,1))}.placeholder\:text-ink-subtle::-moz-placeholder{--tw-text-opacity:1;color:rgb(122 120 114/var(--tw-text-opacity,1))}.placeholder\:text-ink-subtle::placeholder{--tw-text-opacity:1;color:rgb(122 120 114/var(--tw-text-opacity,1))}.hover\:bg-\[\#E7E4DA\]:hover{--tw-bg-opacity:1;background-color:rgb(231 228 218/var(--tw-bg-opacity,1))}.hover\:bg-ink\/85:hover{background-color:rgba(20,20,19,.85)}.hover\:bg-oat:hover{--tw-bg-opacity:1;background-color:rgb(240 238 230/var(--tw-bg-opacity,1))}.hover\:bg-oat-soft\/60:hover{background-color:hsla(47,33%,95%,.6)}.hover\:bg-sage\/20:hover{background-color:rgba(77,119,78,.2)}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(20 20 19/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-ink:focus{--tw-border-opacity:1;border-color:rgb(20 20 19/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-10{gap:2.5rem}.sm\:gap-5{gap:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[14\.5px\]{font-size:14.5px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-3{grid-column:span 3/span 3}.md\:col-span-7{grid-column:span 7/span 7}.md\:inline{display:inline}.md\:w-64{width:16rem}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-end{justify-content:flex-end}.md\:gap-4{gap:1rem}.md\:pt-0{padding-top:0}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:inline{display:inline}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.lg\:gap-12{gap:3rem}.lg\:gap-5{gap:1.25rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-20{padding-top:5rem;padding-bottom:5rem}.lg\:text-\[52px\]{font-size:52px}}
+  </style>
+
+  <style>
+    /* PAT-AI logo mark (image file, reused via CSS variable) */
+    :root {
+      --logo-url: url("logo.png");
+    }
+    .logo-mark {
+      display: inline-block;
+      flex-shrink: 0;
+      background-image: var(--logo-url);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .logo-mark--header { width: 30px; height: 30px; }
+    .logo-mark--footer { width: 36px; height: 36px; }
+    .brand-link { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-link .brand-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    /* Hero fills the first screen (below the 48px sticky header) so the next section doesn't peek in */
+    .hero-fit {
+      min-height: calc(100vh - 48px);
+      min-height: calc(100svh - 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media print {
+      .hero-fit { min-height: 0; display: block; }
+    }
+  </style>
+</head>
+<body class="bg-ivory text-ink selection:bg-oat selection:text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- TOP UTILITY BAR                                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+      <a href="#top" class="brand-link font-mono text-[11px] sm:text-xs tracking-[0.08em] uppercase text-ink-muted hover:text-ink transition-colors" aria-label="PAT-AI — back to top">
+        <span class="logo-mark logo-mark--header" role="img" aria-label="PAT-AI logo"></span>
+        <span class="brand-text">Continual Learning in LLMs <span class="text-hairline mx-1.5">·</span> Mechanistic Interpretability</span>
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-5 font-mono text-[11px] tracking-[0.06em] uppercase text-ink-muted shrink-0">
+        <span class="hidden md:inline tabular text-ink-subtle">Working v1.0 · Dec 2026</span>
+        <a href="https://github.com/Aryan7391/Continual-Learning-llm-Research" target="_blank" rel="noopener noreferrer"
+           class="text-ink hover:underline underline-offset-4 font-medium">
+          GitHub ↗
+        </a>
+        <button id="printBtn" type="button"
+                class="no-print px-2.5 py-1 rounded border border-hairline bg-oat-soft hover:bg-oat text-ink transition-colors cursor-pointer">
+          Print / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- =================================================================== -->
+    <!-- HERO SECTION (ASYMMETRIC EDITORIAL SPLIT)                           -->
+    <!-- =================================================================== -->
+    <section class="hero-fit py-12 sm:py-16 lg:py-20 border-b border-hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Column: Title, Author, Resource Pills -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-subtle flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-sage"></span>
+            Research Focus · Mechanistic Interpretability &amp; Continual Learning
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-medium tracking-[-0.02em] leading-[1.08] text-ink">
+            Continual Learning in Large Language Models
+          </h1>
+
+          <p class="font-serif text-lg sm:text-xl text-ink-muted leading-relaxed">
+            Causal identification of behaviour-associated components and a path towards selective model updating
+          </p>
+
+          <div class="pt-1 text-sm text-ink-muted leading-relaxed">
+            <span class="font-medium text-ink">Aryan Chand</span>
+            <span class="font-mono text-xs text-ink-subtle ml-1">(Aryan7391)</span>
+            <span class="mx-1.5 text-hairline">·</span>
+            MCA Final-Year Research Project
+            <span class="mx-1.5 text-hairline">·</span>
+            Birla Global University
+          </div>
+
+          <!-- Sleek Flat Pill Links -->
+          <div class="pt-3 flex flex-wrap items-center gap-2.5 no-print">
+            <a href="https://github.com/Aryan7391/Continual-Learning-llm-Research" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-ink text-ivory text-xs sm:text-sm font-medium hover:bg-ink/85 transition-colors">
+              GitHub Repository <span class="font-mono text-xs">↗</span>
+            </a>
+            <a href="#phase-1"
+               class="inline-flex items-center px-3.5 py-2 rounded-md bg-oat border border-hairline text-ink text-xs sm:text-sm font-medium hover:bg-[#E7E4DA] transition-colors">
+              Phase 1 Results
+            </a>
+            <a href="#roadmap"
+               class="inline-flex items-center px-3.5 py-2 rounded-md bg-oat-soft border border-hairline text-ink text-xs sm:text-sm font-medium hover:bg-oat transition-colors">
+              Roadmap
+            </a>
+            <a href="#bibliography"
+               class="inline-flex items-center px-3.5 py-2 rounded-md bg-oat-soft border border-hairline text-ink text-xs sm:text-sm font-medium hover:bg-oat transition-colors">
+              Bibliography
+            </a>
+            <a href="#cite"
+               class="inline-flex items-center px-3.5 py-2 rounded-md bg-oat-soft border border-hairline text-ink text-xs sm:text-sm font-medium hover:bg-oat transition-colors">
+              Cite (BibTeX)
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Oat-Tinted Abstract Card -->
+        <aside class="lg:col-span-5 bg-oat border border-hairline rounded-lg p-6 sm:p-7 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-hairline pb-2.5">
+            <span class="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-muted font-medium">Abstract</span>
+            <span class="font-mono text-[10px] tracking-[0.06em] uppercase px-2 py-0.5 rounded bg-ink text-ivory">Phase 1 Active</span>
+          </div>
+          <p class="text-sm sm:text-[14.5px] leading-[1.68] text-ink/90">
+            Conventional fine-tuning updates parameters across a language model, frequently overwriting computations that support previously learned tasks (<span class="italic">catastrophic forgetting</span>). Conversely, retrieval and external memory (RAG) supply new context without integrating knowledge into the model's parameterized computation.
+          </p>
+          <p class="text-sm sm:text-[14.5px] leading-[1.68] text-ink/90">
+            This project investigates an evidence-driven localization workflow—beginning with a reproducible <strong class="font-medium text-ink">Phase 1 validation</strong> of activation patching on GPT-2-small's Indirect Object Identification (IOI) circuit—to establish whether causal component identification can guide selective, regression-protected model updates.
+          </p>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 01 / SYSTEM ARCHITECTURE                                            -->
+    <!-- =================================================================== -->
+    <section id="architecture" class="py-12 sm:py-16 border-b border-hairline">
+      <div class="mb-8">
+        <div class="font-mono text-xs tracking-[0.1em] uppercase text-ink-subtle tabular mb-1.5">01 / System Architecture</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">The Four-Stage Closed-Loop Framework</h2>
+        <p class="text-sm sm:text-base text-ink-muted mt-1.5 max-w-2xl">
+          An organizing continual-learning architecture separating causal localization from parameter modification and regression verification.
+        </p>
+      </div>
+
+      <!-- 4-Card Horizontal Pipeline -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 relative">
+
+        <!-- Stage 01 -->
+        <div class="bg-oat border border-ink/40 rounded-lg p-5 flex flex-col justify-between print-break-avoid relative">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-semibold tracking-wider text-ink tabular">01 ANALYZER</span>
+              <span class="font-mono text-[10px] tracking-[0.06em] uppercase px-2 py-0.5 rounded bg-ink text-ivory">Active · Phase 1</span>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-ink mb-2">Causal Localization</h3>
+            <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+              Runs activation patching (<code class="font-mono text-[11px] text-ink">hook_z</code>), causal tracing, path patching, and SAEs to rank layers, heads, and features with reproducible intervention logs.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-hairline font-mono text-[11px] text-ink-subtle tabular flex items-center justify-between">
+            <span>144 heads scanned · GPT-2-small</span>
+            <span class="hidden lg:inline text-ink-muted font-sans">→</span>
+          </div>
+        </div>
+
+        <!-- Stage 02 -->
+        <div class="bg-oat-soft border border-hairline rounded-lg p-5 flex flex-col justify-between print-break-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-semibold tracking-wider text-ink-muted tabular">02 MODIFIER</span>
+              <span class="font-mono text-[10px] tracking-[0.06em] uppercase px-2 py-0.5 rounded bg-oat border border-hairline text-ink-muted">Proposed</span>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-ink mb-2">Constrained Delta</h3>
+            <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+              Applies a restricted parameter delta or small versioned update module while saving a pre-update checkpoint and edit diff. Cannot self-approve its own edit.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-hairline font-mono text-[11px] text-ink-subtle tabular flex items-center justify-between">
+            <span>Constrained ΔW + saved diff</span>
+            <span class="hidden lg:inline text-ink-muted font-sans">→</span>
+          </div>
+        </div>
+
+        <!-- Stage 03 -->
+        <div class="bg-oat-soft border border-hairline rounded-lg p-5 flex flex-col justify-between print-break-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-semibold tracking-wider text-ink-muted tabular">03 MONITOR</span>
+              <span class="font-mono text-[10px] tracking-[0.06em] uppercase px-2 py-0.5 rounded bg-oat border border-hairline text-ink-muted">Proposed</span>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-ink mb-2">Retention Evaluation</h3>
+            <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+              Evaluates both target-task improvement and a separate prior-capability retention suite against regression thresholds declared before the experiment.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-hairline font-mono text-[11px] text-ink-subtle tabular flex items-center justify-between">
+            <span>Target vs. retention gate</span>
+            <span class="hidden lg:inline text-ink-muted font-sans">→</span>
+          </div>
+        </div>
+
+        <!-- Stage 04 -->
+        <div class="bg-oat-soft border border-hairline rounded-lg p-5 flex flex-col justify-between print-break-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-semibold tracking-wider text-ink-muted tabular">04 ROLLBACK</span>
+              <span class="font-mono text-[10px] tracking-[0.06em] uppercase px-2 py-0.5 rounded bg-oat border border-hairline text-ink-muted">Proposed</span>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-ink mb-2">Deterministic Safety Gate</h3>
+            <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+              Commits passing updates to a versioned audit trail or deterministically restores the saved checkpoint when forgetting exceeds tolerance.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-hairline font-mono text-[11px] text-ink-subtle tabular">
+            <span>Deterministic checkpoint revert</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 2-Column Scientific Guardrails & Control Rules -->
+      <div class="mt-8 pt-6 border-t border-hairline grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink font-semibold">
+            Important Interpretation Rule
+          </h4>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            <strong class="font-medium text-ink italic">An activation is not a weight.</strong> Activation patching demonstrates that replacing an internal activation causally shifts output under a defined prompt distribution; parameter-level claims require direct parameter interventions (Phase 3). No one-to-one mapping from facts to single neurons is assumed.
+          </p>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-mono text-[11px] tracking-[0.08em] uppercase text-ink font-semibold">
+            Strict Separation of Duties
+          </h4>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            The Analyzer never silently modifies weights, and the Modifier cannot self-approve edits. Phase 1 is explicitly framed as <strong class="font-medium text-ink">method validation</strong> on a known circuit (Wang et al., 2022), not yet a completed continual-learning system or a new circuit discovery.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 02 / EMPIRICAL FINDINGS — PHASE 1 IOI VALIDATION                    -->
+    <!-- =================================================================== -->
+    <section id="phase-1" class="py-12 sm:py-16 border-b border-hairline">
+      <div class="mb-6">
+        <div class="font-mono text-xs tracking-[0.1em] uppercase text-ink-subtle tabular mb-1.5">02 / Empirical Findings</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Phase 1: GPT-2-Small IOI Circuit Validation</h2>
+        <p class="text-sm sm:text-base text-ink-muted mt-1.5 max-w-3xl">
+          Validating causal activation patching across all 144 attention heads on the Indirect Object Identification (IOI) task, progressing from 6 hand-written pairs to 150 counterbalanced prompts across 40 verified single-token names.
+        </p>
+      </div>
+
+      <!-- Flat Hairline Setup Metadata Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-hairline border border-hairline rounded-lg overflow-hidden mb-7">
+        <div class="bg-oat-soft px-3.5 py-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">Model</div>
+          <div class="font-mono text-xs text-ink font-medium mt-0.5 tabular">GPT-2-small (124M · 12L×12H)</div>
+        </div>
+        <div class="bg-oat-soft px-3.5 py-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">Library</div>
+          <div class="font-mono text-xs text-ink font-medium mt-0.5">TransformerLens &lt;4.0</div>
+        </div>
+        <div class="bg-oat-soft px-3.5 py-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">Patch Hook</div>
+          <div class="font-mono text-xs text-ink font-medium mt-0.5">blocks.{L}.attn.hook_z</div>
+        </div>
+        <div class="bg-oat-soft px-3.5 py-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">Hardware</div>
+          <div class="font-mono text-xs text-ink font-medium mt-0.5">Google Colab T4 GPU</div>
+        </div>
+        <div class="bg-oat-soft px-3.5 py-2.5 col-span-2 sm:col-span-1">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">Metric</div>
+          <div class="font-mono text-xs text-ink font-medium mt-0.5">Norm. Logit-Diff Restoration</div>
+        </div>
+      </div>
+
+      <!-- Interactive Experimental Pass Switcher (4 Tabs) -->
+      <div class="no-print mb-5">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Experimental Passes">
+          <button type="button" role="tab" data-pass="p150_all" aria-selected="true"
+                  class="pass-tab px-3.5 py-2 rounded-md text-xs font-mono border transition-colors cursor-pointer bg-ink text-ivory border-ink">
+            150 Prompts · All Positions
+          </button>
+          <button type="button" role="tab" data-pass="p6_all" aria-selected="false"
+                  class="pass-tab px-3.5 py-2 rounded-md text-xs font-mono border transition-colors cursor-pointer bg-oat-soft text-ink border-hairline hover:bg-oat">
+            6 Prompts · All Positions (Report)
+          </button>
+          <button type="button" role="tab" data-pass="p150_last" aria-selected="false"
+                  class="pass-tab px-3.5 py-2 rounded-md text-xs font-mono border transition-colors cursor-pointer bg-oat-soft text-ink border-hairline hover:bg-oat">
+            150 Prompts · Last Token Only
+          </button>
+          <button type="button" role="tab" data-pass="p6_third" aria-selected="false"
+                  class="pass-tab px-3.5 py-2 rounded-md text-xs font-mono border transition-colors cursor-pointer bg-oat-soft text-ink border-hairline hover:bg-oat">
+            Superseded 3rd-Name Corruption
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Column Results Grid: Heatmap + Ranked Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Interactive 12x12 Heatmap -->
+        <div class="lg:col-span-6 bg-white border border-hairline rounded-lg p-5 sm:p-6 relative print-break-avoid">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif text-lg font-medium text-ink">GPT-2-Small Attention Head Patching (12×12)</h3>
+              <p id="hmSubtitle" class="text-xs text-ink-muted mt-0.5">
+                Normalized logit-diff restoration across 150 counterbalanced IOI prompts (all positions patched).
+              </p>
+            </div>
+            <span id="hmBadge" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-oat border border-hairline text-ink shrink-0 tabular">
+              N = 150
+            </span>
+          </div>
+
+          <!-- Heatmap Grid Container -->
+          <div class="relative select-none">
+            <div class="flex items-center">
+              <div class="w-6 shrink-0 -rotate-90 font-mono text-[10px] uppercase tracking-widest text-ink-subtle text-center">
+                Layer
+              </div>
+              <div class="flex-1">
+                <!-- 12x12 Matrix rendered by JS -->
+                <div id="heatmapGrid" class="grid grid-cols-[22px_repeat(12,minmax(0,1fr))] gap-[3px] items-center"></div>
+                <!-- X-Axis Head Labels -->
+                <div class="hm-axis-grid grid grid-cols-[22px_repeat(12,minmax(0,1fr))] gap-[3px] mt-1.5">
+                  <div></div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">0</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">1</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">2</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">3</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">4</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">5</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">6</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">7</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">8</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">9</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">10</div>
+                  <div class="font-mono text-[10px] text-ink-subtle text-center tabular">11</div>
+                </div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-ink-subtle text-center mt-1 pl-5">
+                  Attention Head
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Hover Tooltip -->
+            <div id="hmTooltip" class="hidden pointer-events-none absolute z-30 bg-ink text-ivory rounded-md px-3 py-2 text-xs max-w-[230px] border border-ink">
+              <div class="flex items-center justify-between gap-3 font-mono text-[11px] border-b border-ivory/20 pb-1 mb-1">
+                <span id="ttHead" class="font-semibold">L10H7</span>
+                <span id="ttScore" class="tabular font-semibold">-0.5284</span>
+              </div>
+              <div id="ttRole" class="font-medium text-ivory/95 text-[11px]">Negative Name Mover</div>
+              <div id="ttDesc" class="text-[11px] text-ivory/75 mt-0.5 leading-snug">Suppresses the indirect object token at the final position.</div>
+            </div>
+          </div>
+
+          <!-- Color Scale Legend -->
+          <div class="mt-5 pt-4 border-t border-hairline">
+            <div class="h-2.5 w-full rounded-sm border border-hairline"
+                 style="background: linear-gradient(90deg, #C85A3F 0%, #E7A995 25%, #F7F5EE 50%, #9CC0DC 75%, #2F6DA3 100%);">
+            </div>
+            <div class="flex justify-between font-mono text-[10px] text-ink-subtle mt-1.5 tabular">
+              <span>-0.60 (Suppression)</span>
+              <span>0.00 (Neutral)</span>
+              <span>+0.60 (Restoration)</span>
+            </div>
+            <p id="hmCaption" class="font-serif italic text-xs text-ink-muted mt-3 leading-relaxed">
+              Figure 1. Head-by-head activation patching on GPT-2-small (150 counterbalanced prompts). Click any cell or table row to inspect its circuit role.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Ranked Circuit Summary Table -->
+        <div class="lg:col-span-6 bg-white border border-hairline rounded-lg overflow-hidden print-break-avoid">
+          <div class="px-5 py-4 bg-oat-soft border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif text-lg font-medium text-ink">Circuit Component Localization Summary</h3>
+              <p id="tableMeta" class="font-mono text-[11px] text-ink-subtle tabular mt-0.5">
+                Top 15 heads by |score| · 14/15 matched in report · L9H6 (-0.0592) in top 15
+              </p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-hairline bg-ivory/70 font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+                  <th class="py-2.5 pl-4 pr-2 w-10">#</th>
+                  <th class="py-2.5 px-2 w-20">Head</th>
+                  <th class="py-2.5 px-2 w-36">Δ Restoration</th>
+                  <th class="py-2.5 px-2">Published Role</th>
+                  <th class="py-2.5 pl-2 pr-4 text-right">Match</th>
+                </tr>
+              </thead>
+              <tbody id="headTableBody" class="divide-y divide-hairline/70 text-xs">
+                <!-- Populated dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Key Finding Footer Callout -->
+          <div class="p-4 bg-oat border-t border-hairline">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-ink-subtle mb-1">Key Finding</div>
+            <p id="keyFindingText" class="text-xs sm:text-[13px] text-ink/90 leading-relaxed">
+              Scaling to 150 counterbalanced prompts (40 single-token names, ABB &amp; ABA orders) reinforces the exact IOI circuit: early Duplicate Token (L3H0) and Induction (L5H5, L6H9) heads feed S-Inhibition heads (L8H6, L8H10, L7H9, L7H3), which steer late Name Movers (L9H9, L10H0) and Negative Name Movers (L10H7, L11H10).
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Methodology Correction & Implementation Details (Two-Column Split) -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Card: Prompt Design & Normalization -->
+        <div class="lg:col-span-6 bg-oat-soft border border-hairline rounded-lg p-5 sm:p-6 space-y-4 print-break-avoid">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-ink-subtle mb-1">Methodology Lesson</div>
+            <h3 class="font-serif text-lg font-medium text-ink">Corruption Design &amp; Baseline Calibration</h3>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-[13px]">
+            <div class="bg-white border border-hairline rounded-md p-3.5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-sage font-semibold mb-1.5">Corrected Design (Swapped Repetition)</div>
+              <div class="space-y-1 text-ink-muted">
+                <div><span class="font-mono text-[11px] text-ink font-medium">Clean:</span> "When Mary and John went to the store, <strong class="text-ink">John</strong> gave a drink to ___" → <span class="font-mono text-dusty-blue font-medium">Mary</span></div>
+                <div><span class="font-mono text-[11px] text-ink font-medium">Corrupted:</span> "When Mary and John went to the store, <strong class="text-ink">Mary</strong> gave a drink to ___" → <span class="font-mono text-terracotta font-medium">John</span></div>
+              </div>
+            </div>
+
+            <div class="bg-ivory border border-hairline rounded-md p-3.5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-terracotta font-semibold mb-1.5">Superseded Design (3rd-Name Swap)</div>
+              <p class="text-ink-muted leading-relaxed">
+                Swapping a brand-new third name (<span class="font-mono text-[11px]">"Mary and John" → "Alice and John"</span>) kept <strong class="text-ink">John</strong> as the repeating subject in both runs. Because the repetition signal never changed, S-Inhibition, Induction, and Duplicate Token heads appeared inactive.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-hairline flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tabular">
+            <span class="text-ink-muted">Baseline Logit Diff: <strong class="text-dusty-blue">Clean +3.3616</strong> · <strong class="text-terracotta">Corrupted -2.4787</strong></span>
+          </div>
+          <div class="bg-white border border-hairline rounded px-3 py-2 font-mono text-[11px] text-ink overflow-x-auto">
+            restoration = (patched_diff - corrupted_diff) / (clean_diff - corrupted_diff)
+          </div>
+        </div>
+
+        <!-- Right Card: Core TransformerLens Patching Code -->
+        <div class="lg:col-span-6 bg-white border border-hairline rounded-lg overflow-hidden print-break-avoid">
+          <div class="px-4 py-3 bg-oat-soft border-b border-hairline flex items-center justify-between gap-2">
+            <div class="font-mono text-[11px] text-ink font-medium">
+              ps_1_gpt_2_small_150prompts.ipynb <span class="text-ink-subtle">· Core Patching Loop</span>
+            </div>
+            <button id="copyCodeBtn" type="button"
+                    class="no-print font-mono text-[11px] px-2.5 py-1 rounded bg-white border border-hairline hover:bg-oat text-ink transition-colors cursor-pointer">
+              Copy Code
+            </button>
+          </div>
+          <pre id="codeBlock" class="p-4 text-[11.5px] leading-[1.6] font-mono text-ink overflow-x-auto bg-ivory/40"><code>def patch_head_z_all_positions(activation, hook, head_index, clean_cache):
+    # Overwrite one head's output across EVERY token position
+    activation[:, :, head_index, :] = clean_cache[hook.name][:, :, head_index, :]
+    return activation
+
+with torch.no_grad():
+    for layer in range(n_layers):
+        hook_name = f"blocks.{layer}.attn.hook_z"
+        for head in range(n_heads):
+            # Default-arg binds `head` per iteration (avoids Python closure bug)
+            hook_fn = lambda act, hook, head_index=head: patch_head_z_all_positions(
+                act, hook, head_index, clean_cache
+            )
+            patched_logits = model.run_with_hooks(
+                corrupted_tokens, fwd_hooks=[(hook_name, hook_fn)]
+            )
+            patched_diff = get_logit_diff(patched_logits, correct_id, incorrect_id).item()
+            result[layer, head] = (patched_diff - corrupted_diff) / (clean_diff - corrupted_diff)</code></pre>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 03 / RESEARCH ROADMAP & HONESTY MATRIX                              -->
+    <!-- =================================================================== -->
+    <section id="roadmap" class="py-12 sm:py-16 border-b border-hairline">
+      <div class="mb-8">
+        <div class="font-mono text-xs tracking-[0.1em] uppercase text-ink-subtle tabular mb-1.5">03 / Research Roadmap</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Seven-Phase Experimental Plan &amp; Scope Boundaries</h2>
+        <p class="text-sm sm:text-base text-ink-muted mt-1.5 max-w-2xl">
+          Prioritizing rigorous localization and controls in Phase 1 before scaling model size or introducing direct parameter edits.
+        </p>
+      </div>
+
+      <!-- 7-Phase Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-oat-soft border border-hairline rounded-lg p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] font-semibold text-ink-muted tabular">PHASE 0</span>
+            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-sage/15 text-sage font-medium">Completed</span>
+          </div>
+          <h3 class="font-serif text-base font-medium text-ink mb-1">Preparation &amp; Setup</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">Literature matrix, pinned <code class="font-mono text-[11px]">transformer_lens&lt;4.0</code>, prompt loaders, and baseline metrics.</p>
+        </div>
+
+        <div class="bg-oat border border-ink/45 rounded-lg p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] font-semibold text-ink tabular">PHASE 1</span>
+            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-ink text-ivory font-medium">Active · Validated</span>
+          </div>
+          <h3 class="font-serif text-base font-medium text-ink mb-1">IOI Activation Patching</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">GPT-2-small 144-head sweeps across 6 &amp; 150 counterbalanced prompts; recovers published circuit across all 6 roles.</p>
+        </div>
+
+        <div class="bg-oat-soft border border-hairline rounded-lg p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] font-semibold text-ink-muted tabular">PHASE 2</span>
+            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-dusty-blue/15 text-dusty-blue font-medium">Next</span>
+          </div>
+          <h3 class="font-serif text-base font-medium text-ink mb-1">Method Comparison &amp; MIB</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">Official MIB benchmark split, position-resolved patching, causal tracing, path patching, and SAE feature analysis.</p>
+        </div>
+
+        <div class="bg-oat-soft border border-hairline rounded-lg p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] font-semibold text-ink-muted tabular">PHASE 3</span>
+            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-oat border border-hairline text-ink-subtle">Planned</span>
+          </div>
+          <h3 class="font-serif text-base font-medium text-ink mb-1">Parameter Validation</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">Bridge activation-level evidence to direct parameter ablations and controlled weight-level causal checks.</p>
+        </div>
+
+        <div class="bg-oat-soft border border-hairline rounded-lg p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] font-semibold text-ink-muted tabular">PHASE 4</span>
+            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-oat border border-hairline text-ink-subtle">Planned</span>
+          </div>
+          <h3 class="font-serif text-base font-medium text-ink mb-1">Modifier Prototype</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">Apply one constrained selective update or small module on a controlled task with saved checkpoint &amp; edit diff.</p>
+        </div>
+
+        <div class="bg-oat-soft border border-hairline rounded-lg p-4 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] font-semibold text-ink-muted tabular">PHASE 5</span>
+            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-oat border border-hairline text-ink-subtle">Planned</span>
+          </div>
+          <h3 class="font-serif text-base font-medium text-ink mb-1">Monitor &amp; Rollback Loop</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">Target + retention test suites with pre-declared thresholds and deterministic checkpoint restoration on regression.</p>
+        </div>
+
+        <div class="bg-oat-soft border border-hairline rounded-lg p-4 sm:col-span-2 print-break-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] font-semibold text-ink-muted tabular">PHASE 6</span>
+            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-oat border border-hairline text-ink-subtle">Planned</span>
+          </div>
+          <h3 class="font-serif text-base font-medium text-ink mb-1">Sequential Evaluation &amp; Paper Draft</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">Evaluate Task A → Task B continual updates against baselines, document ablations and negative results, and prepare the final MCA thesis and research draft.</p>
+        </div>
+      </div>
+
+      <!-- Honesty Matrix (Section 8 of PDF Report) -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 print-break-avoid">
+        <div class="bg-white border border-hairline rounded-lg p-5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-sage font-semibold mb-3">
+            ✓ What Phase 1 Demonstrates
+          </div>
+          <ul class="space-y-2 text-xs sm:text-[13px] text-ink-muted leading-relaxed list-disc pl-4">
+            <li>Activation patching causally locates specific internal heads responsible for a well-defined behaviour in GPT-2-small.</li>
+            <li>Independently reproduces the published IOI circuit across all six functional head categories on both 6-prompt and 150-prompt counterbalanced runs.</li>
+            <li>Confirms that corruption design must disrupt the exact signal a component tracks, or real components will be under-reported.</li>
+          </ul>
+        </div>
+        <div class="bg-white border border-hairline rounded-lg p-5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold mb-3">
+            ✕ What Phase 1 Does Not Yet Claim
+          </div>
+          <ul class="space-y-2 text-xs sm:text-[13px] text-ink-muted leading-relaxed list-disc pl-4">
+            <li>Does not yet discover an unmapped circuit—IOI serves as a known ground-truth check of the localization pipeline.</li>
+            <li>Does not yet demonstrate weight editing, new knowledge acquisition, or catastrophic forgetting reduction (Modifier/Monitor/Rollback remain future phases).</li>
+            <li>Does not yet benchmark against the full standardized MIB leaderboard split or run per-token position-resolved sweeps.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 04 / BIBLIOGRAPHY & PRIOR WORK                                      -->
+    <!-- =================================================================== -->
+    <section id="bibliography" class="py-12 sm:py-16 border-b border-hairline">
+      <div class="mb-6">
+        <div class="font-mono text-xs tracking-[0.1em] uppercase text-ink-subtle tabular mb-1.5">04 / Bibliography &amp; Prior Work</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Working Research Reference Archive</h2>
+        <p class="text-sm sm:text-base text-ink-muted mt-1.5 max-w-2xl">
+          Curated literature across mechanistic interpretability, continual learning, memory-efficient inference, and direct weight editing.
+        </p>
+      </div>
+
+      <!-- Search & Category Filter Controls -->
+      <div class="no-print flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+        <div class="flex flex-wrap gap-1.5" id="bibFilters">
+          <button type="button" data-cat="all" class="bib-cat-btn px-3 py-1.5 rounded text-xs font-mono border bg-ink text-ivory border-ink cursor-pointer">All</button>
+          <button type="button" data-cat="interpretability" class="bib-cat-btn px-3 py-1.5 rounded text-xs font-mono border bg-oat-soft text-ink border-hairline hover:bg-oat cursor-pointer">Interpretability</button>
+          <button type="button" data-cat="continual" class="bib-cat-btn px-3 py-1.5 rounded text-xs font-mono border bg-oat-soft text-ink border-hairline hover:bg-oat cursor-pointer">Continual Learning</button>
+          <button type="button" data-cat="memory" class="bib-cat-btn px-3 py-1.5 rounded text-xs font-mono border bg-oat-soft text-ink border-hairline hover:bg-oat cursor-pointer">Memory &amp; Inference</button>
+          <button type="button" data-cat="weight" class="bib-cat-btn px-3 py-1.5 rounded text-xs font-mono border bg-oat-soft text-ink border-hairline hover:bg-oat cursor-pointer">Direct Weight Editing &amp; IITH</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <input id="bibSearch" type="search" placeholder="Search titles, authors, methods, years…"
+                 class="w-full md:w-64 px-3 py-1.5 text-xs bg-white border border-hairline rounded-md text-ink placeholder:text-ink-subtle focus:outline-none focus:border-ink" />
+          <span id="bibCount" class="font-mono text-[11px] text-ink-subtle whitespace-nowrap tabular">17 / 17</span>
+        </div>
+      </div>
+
+      <!-- Hairline Reference Table -->
+      <div class="border-t border-hairline">
+        <div id="bibList" class="divide-y divide-hairline">
+          <!-- Populated by JS -->
+        </div>
+        <div id="bibEmpty" class="hidden py-10 text-center text-sm text-ink-subtle">
+          No matching references found. Try clearing the search or switching categories.
+        </div>
+      </div>
+
+      <!-- Accuracy & Scope Note -->
+      <div class="mt-6 bg-oat-soft border border-hairline rounded-lg px-4 py-3 text-xs text-ink-muted leading-relaxed">
+        <strong class="text-ink font-medium">Bibliography Notes:</strong>
+        <em>LLM in a Flash</em> and <em>Dynamic Memory Compression (DMC)</em> address inference-time memory efficiency rather than continual weight acquisition.
+        <em>Sparks of Weight-Space Programming</em> (MIT CSAIL, Nov 2026) is listed as an author-reported research article rather than a peer-reviewed conference benchmark.
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 05 / CITATION & SIGNATURE FOOTER                                    -->
+    <!-- =================================================================== -->
+    <section id="cite" class="py-12 sm:py-16">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs tracking-[0.1em] uppercase text-ink-subtle tabular mb-1.5">05 / Citation</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Cite This Working Project</h2>
+        </div>
+        <button id="copyBibBtn" type="button"
+                class="no-print font-mono text-xs px-3.5 py-2 rounded-md bg-ink text-ivory hover:bg-ink/85 transition-colors cursor-pointer">
+          Copy BibTeX
+        </button>
+      </div>
+
+      <pre id="bibtexBlock" class="bg-oat border border-hairline rounded-lg p-5 font-mono text-xs leading-[1.65] text-ink overflow-x-auto">@misc{chand2026continual,
+  author       = {Aryan Chand},
+  title        = {Continual Learning in Large Language Models: Causal Identification of Behaviour-Associated Components and a Path Towards Selective Model Updating},
+  year         = {2026},
+  month        = {December},
+  institution  = {Birla Global University},
+  note         = {MCA Final-Year Research Project (Working Version 1.0, Phase 1 IOI Validation)},
+  url          = {https://github.com/Aryan7391/Continual-Learning-llm-Research}
+}</pre>
+    </section>
+
+  </main>
+
+  <!-- Editorial Signature Footer -->
+  <footer class="border-t border-hairline bg-oat-soft/70 mt-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
+      <div class="footer-brand">
+        <span class="logo-mark logo-mark--footer" role="img" aria-label="PAT-AI logo"></span>
+        <div>
+          <div class="font-medium text-ink">Continual Learning in Large Language Models</div>
+          <div class="mt-0.5 text-ink-subtle">Birla Global University · Bhubaneswar · MCA Final-Year Research</div>
+        </div>
+      </div>
+
+      <a href="https://github.com/Aryan7391/Continual-Learning-llm-Research" target="_blank" rel="noopener noreferrer"
+         class="font-mono text-[11px] text-ink hover:underline underline-offset-4">
+        github.com/Aryan7391/Continual-Learning-llm-Research ↗
+      </a>
+
+      <div class="font-mono text-xs tracking-wider text-ink px-3 py-1.5 rounded bg-oat border border-hairline">
+        — <span class="font-semibold">Aryan7391</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE DATA & SCRIPT (ZERO EXTERNAL JS DEPENDENCIES)             -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------------------
+      // 1. PUBLISHED ROLE METADATA (Wang et al., 2022)
+      // ---------------------------------------------------------------------
+      const HEAD_ROLES = {
+        '10,7':  { role: 'Negative Name Mover', match: true,  desc: 'Actively suppresses the indirect object name at the final position (compensatory damping).' },
+        '11,10': { role: 'Negative Name Mover', match: true,  desc: 'Secondary negative name mover reducing output logit confidence.' },
+        '9,9':   { role: 'Name Mover',          match: true,  desc: 'Primary head copying the indirect object token directly to the final prediction.' },
+        '10,0':  { role: 'Name Mover',          match: true,  desc: 'Copies the indirect object name into the residual stream at the final token.' },
+        '9,6':   { role: 'Name Mover (neg. sign in all-pos)', match: true, desc: 'Published Name Mover head; shows slight negative restoration (-0.0592) under all-position patching (candidate for position-resolved check).' },
+        '8,6':   { role: 'S-Inhibition',        match: true,  desc: 'Suppresses attention to the duplicated subject name so Name Movers pick the IO.' },
+        '8,10':  { role: 'S-Inhibition',        match: true,  desc: 'Strong S-Inhibition head inhibiting the repeated subject representation.' },
+        '7,9':   { role: 'S-Inhibition',        match: true,  desc: 'Early S-Inhibition head transmitting duplicate-subject suppression signals.' },
+        '7,3':   { role: 'S-Inhibition',        match: true,  desc: 'Contributes to inhibiting the repeated subject token in middle layers.' },
+        '5,5':   { role: 'Induction',           match: true,  desc: 'Detects the repeated name earlier in the sentence; missed by last-token-only patching.' },
+        '6,9':   { role: 'Induction',           match: true,  desc: 'Induction head tracking repeated token context before the final position.' },
+        '3,0':   { role: 'Duplicate Token',     match: true,  desc: 'Early-layer head flagging that a name token has appeared previously in context.' },
+        '9,7':   { role: 'Backup Name Mover',   match: true,  desc: 'Redundant name mover that activates when primary Name Movers are ablated.' },
+        '10,10': { role: 'Backup Name Mover',   match: true,  desc: 'Backup name mover providing circuit redundancy in late layers.' },
+        '11,2':  { role: 'Backup Name Mover',   match: true,  desc: 'Late-layer backup head participating in IO logit adjustment.' },
+        '6,0':   { role: 'Not in published circuit', match: false, desc: 'Minor signal observed in the 6-prompt run; disappears in the 150-prompt counterbalanced sweep.' }
+      };
+
+      // ---------------------------------------------------------------------
+      // 2. EXPERIMENTAL PASS DATASETS (Exact numbers from notebooks & report)
+      // ---------------------------------------------------------------------
+      const PASSES = {
+        p150_all: {
+          badge: 'N = 150',
+          subtitle: 'Normalized logit-diff restoration across 150 counterbalanced IOI prompts (all positions patched).',
+          caption: 'Figure 1. All-position activation patching on GPT-2-small across 150 counterbalanced prompts (40 single-token names, ABB & ABA order).',
+          tableMeta: 'Top 15 heads by |score| · 14/15 matched in report · L9H6 (-0.0592) in top 15',
+          finding: 'Scaling to 150 counterbalanced prompts (40 single-token names, ABB & ABA orders) reinforces the exact IOI circuit: early Duplicate Token (L3H0) and Induction (L5H5, L6H9) heads feed S-Inhibition heads (L8H6, L8H10, L7H9, L7H3), which steer late Name Movers (L9H9, L10H0) and Negative Name Movers (L10H7, L11H10).',
+          heads: [
+            [10, 7, -0.5284], [5, 5, 0.2980], [8, 6, 0.2724], [11, 10, -0.2610], [8, 10, 0.2483],
+            [7, 9, 0.2311], [9, 9, 0.1684], [3, 0, 0.1253], [11, 2, -0.1067], [7, 3, 0.1056],
+            [10, 0, 0.1049], [9, 7, 0.0994], [6, 9, 0.0902], [9, 6, -0.0592], [10, 10, 0.0581]
+          ]
+        },
+        p6_all: {
+          badge: 'N = 6',
+          subtitle: 'Normalized logit-diff restoration across 6 corrected sentence pairs (all positions patched — PDF Report).',
+          caption: 'Figure 2. All-position activation patching on 6 swapped-repetition pairs documented in the Phase 1 validation report.',
+          tableMeta: 'Top 15 heads by |score| · 14/15 matched to Wang et al. (2022)',
+          finding: 'Across the 6 corrected pairs in the Phase 1 PDF report, 14 of the top 15 heads match Wang et al. (2022) across all six published role categories. Only L6H0 (+0.0502) falls outside the published circuit—and disappears once scaled to 150 counterbalanced prompts.',
+          heads: [
+            [10, 7, -0.4376], [8, 6, 0.3352], [5, 5, 0.3155], [8, 10, 0.3102], [9, 9, 0.2607],
+            [7, 9, 0.2238], [11, 10, -0.2107], [3, 0, 0.1387], [6, 9, 0.1387], [7, 3, 0.1303],
+            [10, 0, 0.1249], [9, 7, 0.0795], [11, 2, -0.0709], [10, 10, 0.0705], [6, 0, 0.0502]
+          ]
+        },
+        p150_last: {
+          badge: 'N = 150 · Last Pos',
+          subtitle: 'Patching ONLY the final token position across 150 counterbalanced prompts.',
+          caption: 'Figure 3. Final-token-only patching misses earlier-acting Induction (L5H5, L6H9) and Duplicate Token (L3H0) heads.',
+          tableMeta: 'Top 10 heads by |score| · Early-layer heads absent',
+          finding: 'Restricting patching to the final prediction token cleanly recovers late S-Inhibition and Name Mover heads, but completely misses Induction (L5H5, L6H9) and Duplicate Token (L3H0) heads that operate earlier in the sentence.',
+          heads: [
+            [10, 7, -0.5262], [8, 6, 0.2664], [11, 10, -0.2610], [8, 10, 0.2419], [7, 9, 0.2244],
+            [9, 9, 0.1662], [11, 2, -0.1067], [10, 0, 0.1031], [7, 3, 0.1011], [9, 7, 0.0959]
+          ]
+        },
+        p6_third: {
+          badge: 'Superseded · N = 6',
+          subtitle: 'Earlier 3rd-name swap corruption (last-token-only patching — Section 7 methodology lesson).',
+          caption: 'Figure 4 (Superseded). Swapping a 3rd name kept the repeating subject unchanged, hiding S-Inhibition, Induction, and Duplicate Token heads.',
+          tableMeta: 'Top 5 heads by |score| · Name Movers only',
+          finding: 'Because the same subject ("John") repeated in both clean and corrupted prompts, the repetition signal never changed—leaving S-Inhibition, Induction, and Duplicate Token heads invisible. Swapping which name repeats fixed this.',
+          heads: [
+            [9, 9, 0.5397], [10, 7, -0.2856], [9, 6, 0.2383], [10, 0, 0.1986], [11, 10, -0.1804]
+          ]
+        }
+      };
+
+      // ---------------------------------------------------------------------
+      // 3. COLOR INTERPOLATION (Terracotta -> Warm Ivory -> Dusty Blue)
+      // ---------------------------------------------------------------------
+      function lerp(a, b, t) {
+        return Math.round(a + (b - a) * t);
+      }
+
+      function scoreToColor(score) {
+        const clamped = Math.max(-0.6, Math.min(0.6, score));
+        const t = Math.abs(clamped) / 0.6;
+        // Neutral warm ivory: #F7F5EE (247, 245, 238)
+        const mid = [247, 245, 238];
+        if (clamped >= 0) {
+          // Dusty blue: #2F6DA3 (47, 109, 163)
+          const pos = [47, 109, 163];
+          return `rgb(${lerp(mid[0], pos[0], t)}, ${lerp(mid[1], pos[1], t)}, ${lerp(mid[2], pos[2], t)})`;
+        } else {
+          // Muted terracotta: #C85A3F (200, 90, 63)
+          const neg = [200, 90, 63];
+          return `rgb(${lerp(mid[0], neg[0], t)}, ${lerp(mid[1], neg[1], t)}, ${lerp(mid[2], neg[2], t)})`;
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // 4. RENDER HEATMAP & TABLE
+      // ---------------------------------------------------------------------
+      const heatmapGrid = document.getElementById('heatmapGrid');
+      const headTableBody = document.getElementById('headTableBody');
+      const hmTooltip = document.getElementById('hmTooltip');
+      const ttHead = document.getElementById('ttHead');
+      const ttScore = document.getElementById('ttScore');
+      const ttRole = document.getElementById('ttRole');
+      const ttDesc = document.getElementById('ttDesc');
+
+      let currentPassKey = 'p150_all';
+      let selectedHeadKey = null;
+
+      function renderPass(passKey) {
+        currentPassKey = passKey;
+        selectedHeadKey = null;
+        const data = PASSES[passKey];
+
+        // Update metadata text
+        document.getElementById('hmBadge').textContent = data.badge;
+        document.getElementById('hmSubtitle').textContent = data.subtitle;
+        document.getElementById('hmCaption').textContent = data.caption;
+        document.getElementById('tableMeta').textContent = data.tableMeta;
+        document.getElementById('keyFindingText').textContent = data.finding;
+
+        // Build lookup map for 12x12 scores
+        const scoreMap = {};
+        data.heads.forEach(([l, h, s]) => {
+          scoreMap[`${l},${h}`] = s;
+        });
+
+        // Render 12x12 Heatmap
+        heatmapGrid.innerHTML = '';
+        for (let l = 0; l < 12; l++) {
+          const yLabel = document.createElement('div');
+          yLabel.className = 'font-mono text-[10px] text-ink-subtle text-right pr-1 tabular';
+          yLabel.textContent = l;
+          heatmapGrid.appendChild(yLabel);
+
+          for (let h = 0; h < 12; h++) {
+            const key = `${l},${h}`;
+            const score = scoreMap[key] !== undefined ? scoreMap[key] : 0;
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.dataset.key = key;
+            cell.setAttribute('aria-label', `Layer ${l}, Head ${h}, score ${score.toFixed(4)}`);
+            cell.className = 'hm-cell aspect-square w-full border border-hairline/60 rounded-[2px] focus:outline-none';
+            cell.style.backgroundColor = scoreToColor(score);
+
+            // Hover tooltip
+            cell.addEventListener('mouseenter', (e) => showTooltip(e, l, h, score));
+            cell.addEventListener('mousemove', (e) => positionTooltip(e));
+            cell.addEventListener('mouseleave', () => hmTooltip.classList.add('hidden'));
+
+            // Click to highlight corresponding table row
+            cell.addEventListener('click', () => selectHead(key));
+
+            heatmapGrid.appendChild(cell);
+          }
+        }
+
+        // Render Ranked Summary Table
+        headTableBody.innerHTML = '';
+        data.heads.forEach(([l, h, score], idx) => {
+          const key = `${l},${h}`;
+          const info = HEAD_ROLES[key] || { role: 'Unlisted', match: false };
+          const tr = document.createElement('tr');
+          tr.className = 'head-row';
+          tr.dataset.key = key;
+
+          const isPos = score >= 0;
+          const barWidth = Math.min(100, Math.round((Math.abs(score) / 0.55) * 100));
+          const scoreStr = (isPos ? '+' : '') + score.toFixed(4);
+          const colorClass = isPos ? 'text-dusty-blue' : 'text-terracotta';
+          const barColor = isPos ? 'bg-dusty-blue' : 'bg-terracotta';
+
+          const matchBadge = info.match
+            ? '<span class="inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-sage/15 text-sage font-medium">✓ Wang et al.</span>'
+            : '<span class="inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-oat text-ink-subtle">Unlisted</span>';
+
+          tr.innerHTML = `
+            <td class="py-2 pl-4 pr-2 font-mono text-[11px] text-ink-subtle tabular">${idx + 1}</td>
+            <td class="py-2 px-2 font-mono text-xs font-semibold text-ink tabular">L${l}H${h}</td>
+            <td class="py-2 px-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] font-medium tabular w-14 ${colorClass}">${scoreStr}</span>
+                <div class="flex-1 h-1.5 bg-oat rounded-full overflow-hidden max-w-[68px]">
+                  <div class="h-full ${barColor} rounded-full" style="width: ${barWidth}%"></div>
+                </div>
+              </div>
+            </td>
+            <td class="py-2 px-2 text-ink/90 text-xs">${info.role}</td>
+            <td class="py-2 pl-2 pr-4 text-right whitespace-nowrap">${matchBadge}</td>
+          `;
+
+          tr.addEventListener('click', () => selectHead(key));
+          headTableBody.appendChild(tr);
+        });
+      }
+
+      function showTooltip(event, l, h, score) {
+        const key = `${l},${h}`;
+        const info = HEAD_ROLES[key];
+        ttHead.textContent = `Layer ${l}, Head ${h}`;
+        ttScore.textContent = (score >= 0 ? '+' : '') + score.toFixed(4);
+        ttScore.style.color = score > 0.02 ? '#8EC1EC' : (score < -0.02 ? '#F09A84' : '#FAF9F5');
+        ttRole.textContent = info ? info.role : 'Background / Neutral Head';
+        ttDesc.textContent = info ? info.desc : 'Minimal causal effect on IOI logit difference under this patching pass.';
+        hmTooltip.classList.remove('hidden');
+        positionTooltip(event);
+      }
+
+      function positionTooltip(event) {
+        const container = heatmapGrid.parentElement.parentElement.parentElement;
+        const rect = container.getBoundingClientRect();
+        let x = event.clientX - rect.left + 14;
+        let y = event.clientY - rect.top - 10;
+        if (x + 230 > rect.width) x = event.clientX - rect.left - 240;
+        if (y < 0) y = 8;
+        hmTooltip.style.left = `${x}px`;
+        hmTooltip.style.top = `${y}px`;
+      }
+
+      function selectHead(key) {
+        selectedHeadKey = key;
+        heatmapGrid.querySelectorAll('.hm-active').forEach(el => el.classList.remove('hm-active'));
+        headTableBody.querySelectorAll('.row-active').forEach(el => el.classList.remove('row-active'));
+
+        const cell = heatmapGrid.querySelector(`[data-key="${key}"]`);
+        if (cell) {
+          cell.classList.add('hm-active');
+        }
+        const row = headTableBody.querySelector(`[data-key="${key}"]`);
+        if (row) {
+          row.classList.add('row-active');
+        }
+      }
+
+      // Tab switcher event listeners
+      document.querySelectorAll('.pass-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pass-tab').forEach(b => {
+            b.setAttribute('aria-selected', 'false');
+            b.className = 'pass-tab px-3.5 py-2 rounded-md text-xs font-mono border transition-colors cursor-pointer bg-oat-soft text-ink border-hairline hover:bg-oat';
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'pass-tab px-3.5 py-2 rounded-md text-xs font-mono border transition-colors cursor-pointer bg-ink text-ivory border-ink';
+          renderPass(btn.dataset.pass);
+        });
+      });
+
+      // Initial render
+      renderPass('p150_all');
+
+      // ---------------------------------------------------------------------
+      // 5. BIBLIOGRAPHY DATA, SEARCH & CATEGORY FILTER
+      // ---------------------------------------------------------------------
+      const REFERENCES = [
+        {
+          year: '2022 / ICLR 2023',
+          authors: 'Wang, Variengien, Conmy, Shlegeris & Steinhardt',
+          title: 'Interpretability in the Wild: A Circuit for Indirect Object Identification in GPT-2 Small',
+          detail: 'Primary Phase 1 baseline: activation patching and circuit faithfulness/completeness/minimality.',
+          cat: 'interpretability',
+          catLabel: 'Interpretability',
+          paper: 'https://arxiv.org/abs/2211.00593',
+          code: 'https://github.com/redwoodresearch/Easy-Transformer'
+        },
+        {
+          year: '2022 / NeurIPS 2022',
+          authors: 'Meng, Bau, Andonian & Belinkov',
+          title: 'Locating and Editing Factual Associations in GPT (ROME / Causal Tracing)',
+          detail: 'Causal tracing of factual associations and rank-one MLP weight editing.',
+          cat: 'interpretability',
+          catLabel: 'Interpretability',
+          paper: 'https://arxiv.org/abs/2202.05262',
+          code: 'https://github.com/kmeng01/rome'
+        },
+        {
+          year: '2023',
+          authors: 'Goldowsky-Dill, MacLeod, Sato & Arora',
+          title: 'Localizing Model Behavior with Path Patching',
+          detail: 'Tests causal information flow along specific component-to-component paths.',
+          cat: 'interpretability',
+          catLabel: 'Interpretability',
+          paper: 'https://arxiv.org/abs/2304.05969',
+          code: 'https://github.com/redwoodresearch/rust_circuit_public'
+        },
+        {
+          year: 'Oct 2023',
+          authors: 'Bricken et al. (Anthropic)',
+          title: 'Towards Monosemanticity: Decomposing Language Models with Dictionary Learning (SAEs)',
+          detail: 'Sparse autoencoders decomposing dense activations into interpretable candidate features.',
+          cat: 'interpretability',
+          catLabel: 'Interpretability',
+          paper: 'https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning'
+        },
+        {
+          year: '2025',
+          authors: 'Mueller, Geiger, Wiegreffe et al.',
+          title: 'MIB: A Mechanistic Interpretability Benchmark',
+          detail: 'Standardized dataset and leaderboard for circuit-localization methods including IOI.',
+          cat: 'interpretability',
+          catLabel: 'Interpretability',
+          paper: 'https://arxiv.org/abs/2504.13151'
+        },
+        {
+          year: '2017 · PNAS',
+          authors: 'Kirkpatrick et al.',
+          title: 'Overcoming Catastrophic Forgetting in Neural Networks (EWC)',
+          detail: 'Elastic Weight Consolidation protecting parameters important to prior tasks.',
+          cat: 'continual',
+          catLabel: 'Continual Learning',
+          paper: 'https://doi.org/10.1073/pnas.1611835114'
+        },
+        {
+          year: '2023 · EMNLP',
+          authors: 'Wang et al.',
+          title: 'Orthogonal Subspace Learning for Language Model Continual Learning (O-LoRA)',
+          detail: 'Restricts sequential low-rank updates to orthogonal subspaces to reduce interference.',
+          cat: 'continual',
+          catLabel: 'Continual Learning',
+          paper: 'https://doi.org/10.18653/v1/2023.findings-emnlp.715'
+        },
+        {
+          year: '2025 · COLM',
+          authors: 'Zhang, You, Panda & Goldstein',
+          title: 'LoRI: Reducing Cross-Task Interference in Multi-Task Low-Rank Adaptation',
+          detail: 'Sparse low-rank adaptation reducing cross-task interference.',
+          cat: 'continual',
+          catLabel: 'Continual Learning',
+          paper: 'https://arxiv.org/abs/2504.07448'
+        },
+        {
+          year: '2023–2025',
+          authors: 'Chandra, Srijith et al. (IIT Hyderabad · BRAIN Lab)',
+          title: 'Continual Learning Series: Dependency Preserving Hypernetworks (WACV 2023), TL-CL (EMNLP 2024), Linked Adapters (PAKDD 2025) & AdaPrefix++ (WACV 2025)',
+          detail: 'Hypernetwork and linked-adapter approaches for task/domain continual learning.',
+          cat: 'weight',
+          catLabel: 'IITH · Continual',
+          paper: 'https://openaccess.thecvf.com/content/WACV2023/papers/Chandra_Continual_Learning_With_Dependency_Preserving_Hypernetworks_WACV_2023_paper.pdf'
+        },
+        {
+          year: 'Jun 2025',
+          authors: 'Zweiger, Pari, Guo, Akyürek, Kim & Agrawal',
+          title: 'Self-Adapting Language Models (SEAL)',
+          detail: 'Models generate self-edits and update directives via a reinforcement learning loop.',
+          cat: 'continual',
+          catLabel: 'Continual Learning',
+          paper: 'https://arxiv.org/abs/2506.10943',
+          code: 'https://github.com/Continual-Intelligence/SEAL'
+        },
+        {
+          year: '2025 / ACL 2026',
+          authors: 'Shenaj, Bohdal, Ceritli, Ozay, Zanuttigh & Michieli',
+          title: 'K-Merge: Online Continual Merging of Adapters for On-device Large Language Models',
+          detail: 'Incremental adapter selection and merging under storage constraints.',
+          cat: 'continual',
+          catLabel: 'Continual Learning',
+          paper: 'https://arxiv.org/abs/2510.13537',
+          code: 'https://github.com/donaldssh/K-Merge'
+        },
+        {
+          year: '2023 / MLSys 2024',
+          authors: 'Sheng et al.',
+          title: 'S-LoRA: Serving Thousands of Concurrent LoRA Adapters',
+          detail: 'Efficient batching and memory management for serving multiple LoRA adapters.',
+          cat: 'memory',
+          catLabel: 'Memory & Inference',
+          paper: 'https://arxiv.org/abs/2311.03285',
+          code: 'https://github.com/S-LoRA/S-LoRA'
+        },
+        {
+          year: 'Nov 2026',
+          authors: 'Takehi, Teoh, Zhang & Khattab (MIT CSAIL)',
+          title: 'Sparks of Weight-Space Programming: LLMs Can Natively Read & Write Neural Network Weights',
+          detail: 'Research article (non-peer-reviewed) demonstrating direct weight inspection and targeted editing.',
+          cat: 'weight',
+          catLabel: 'Weight Editing',
+          paper: 'https://weightspaceprogramming.tech/research/sparks-weight-space-programming/',
+          code: 'https://github.com/RikiyaT/lm_understand-logs'
+        },
+        {
+          year: 'Oct 2026',
+          authors: 'Fallahpour, Idehpour, Kothapalli, Leskovec et al.',
+          title: 'Memorilla: Latent Semantic Memory for LLMs',
+          detail: 'External learnable latent memory queried by a frozen base language model.',
+          cat: 'memory',
+          catLabel: 'Memory & Inference',
+          paper: 'https://arxiv.org/abs/2610.21375',
+          code: 'https://github.com/snap-stanford/memorilla'
+        },
+        {
+          year: '2023 / ACL 2024',
+          authors: 'Alizadeh et al. (Apple)',
+          title: 'LLM in a Flash: Efficient Large Language Model Inference with Limited Memory',
+          detail: 'Flash-to-DRAM selective parameter offloading for memory-constrained inference.',
+          cat: 'memory',
+          catLabel: 'Memory & Inference',
+          paper: 'https://arxiv.org/abs/2312.11514'
+        },
+        {
+          year: '2024 · ICML',
+          authors: 'Nawrot, Łańcucki, Chochowski, Tarjan & Ponti',
+          title: 'Dynamic Memory Compression: Retrofitting LLMs for Accelerated Inference',
+          detail: 'Dynamic compression of inference-time key-value (KV) cache memory.',
+          cat: 'memory',
+          catLabel: 'Memory & Inference',
+          paper: 'https://proceedings.mlr.press/v235/nawrot24a.html',
+          code: 'https://github.com/NVIDIA/Megatron-LM/tree/DMC'
+        },
+        {
+          year: '2025–2026',
+          authors: 'Behrouz, Razaviyayn, Zhong & Mirrokni (Google Research)',
+          title: 'Nested Learning (NeurIPS 2025) & The Sleep Framework (Oct 2026)',
+          detail: 'Multi-timescale learning and active-use / offline-consolidation cycles for knowledge retention.',
+          cat: 'continual',
+          catLabel: 'Continual Learning'
+        }
+      ];
+
+      const bibList = document.getElementById('bibList');
+      const bibSearch = document.getElementById('bibSearch');
+      const bibCount = document.getElementById('bibCount');
+      const bibEmpty = document.getElementById('bibEmpty');
+      let activeCat = 'all';
+
+      function renderBib() {
+        const q = bibSearch.value.trim().toLowerCase();
+        const filtered = REFERENCES.filter(r => {
+          const catMatch = activeCat === 'all' || r.cat === activeCat;
+          const text = `${r.year} ${r.authors} ${r.title} ${r.detail} ${r.catLabel}`.toLowerCase();
+          return catMatch && (!q || text.includes(q));
+        });
+
+        bibCount.textContent = `${filtered.length} / ${REFERENCES.length}`;
+        bibList.innerHTML = '';
+
+        if (filtered.length === 0) {
+          bibEmpty.classList.remove('hidden');
+          return;
+        }
+        bibEmpty.classList.add('hidden');
+
+        filtered.forEach(r => {
+          const row = document.createElement('div');
+          row.className = 'py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-start hover:bg-oat-soft/60 px-2 -mx-2 rounded transition-colors print-break-avoid';
+
+          const paperLink = r.paper
+            ? `<a href="${r.paper}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-hairline bg-white hover:bg-oat text-ink transition-colors">Paper ↗</a>`
+            : '';
+          const codeLink = r.code
+            ? `<a href="${r.code}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-sage/35 bg-sage/10 hover:bg-sage/20 text-sage transition-colors">GitHub ↗</a>`
+            : '';
+
+          row.innerHTML = `
+            <div class="md:col-span-2 font-mono text-[11px] text-ink-subtle tabular pt-0.5">${r.year}</div>
+            <div class="md:col-span-7">
+              <div class="text-sm font-medium text-ink leading-snug">${r.title}</div>
+              <div class="text-xs text-ink-muted mt-1">${r.authors}</div>
+              <div class="text-xs text-ink-subtle mt-0.5">${r.detail}</div>
+            </div>
+            <div class="md:col-span-3 flex flex-wrap md:justify-end items-center gap-1.5 pt-1 md:pt-0">
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-oat text-ink-muted">${r.catLabel}</span>
+              ${paperLink}
+              ${codeLink}
+            </div>
+          `;
+          bibList.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('.bib-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('.bib-cat-btn').forEach(b => {
+            b.className = 'bib-cat-btn px-3 py-1.5 rounded text-xs font-mono border bg-oat-soft text-ink border-hairline hover:bg-oat cursor-pointer';
+          });
+          btn.className = 'bib-cat-btn px-3 py-1.5 rounded text-xs font-mono border bg-ink text-ivory border-ink cursor-pointer';
+          renderBib();
+        });
+      });
+
+      bibSearch.addEventListener('input', renderBib);
+      renderBib();
+
+      // ---------------------------------------------------------------------
+      // 6. COPY HELPERS (iFrame-safe execCommand fallback) & PRINT
+      // ---------------------------------------------------------------------
+      function copyText(text, btn, defaultLabel) {
+        let copied = false;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {
+          copied = false;
+        }
+
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1800);
+      }
+
+      document.getElementById('copyCodeBtn').addEventListener('click', function () {
+        copyText(document.getElementById('codeBlock').textContent, this, 'Copy Code');
+      });
+
+      document.getElementById('copyBibBtn').addEventListener('click', function () {
+        copyText(document.getElementById('bibtexBlock').textContent, this, 'Copy BibTeX');
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+    })();
+  </script>
+</body>
+</html>
