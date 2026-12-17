@@ -8,7 +8,6 @@
 [![Framework](https://img.shields.io/badge/Library-TransformerLens_<4.0-C85A3F?style=flat-square)](#reproducing-phase-1)
 
 **Author:** Aryan Chand (`Aryan7391`)  
-**Affiliation:** MCA Final-Year Research Project · Birla Global University, Bhubaneswar  
 **Live Page:** [continual-learning-llm-7391.vercel.app](https://continual-learning-llm-7391.vercel.app/)
 
 ---
