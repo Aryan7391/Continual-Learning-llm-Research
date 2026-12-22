@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="550" viewBox="0 0 520 550" font-family="Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5E5D59"/></marker></defs>
+<rect width="520" height="550" rx="14" fill="#FAF9F5"/>
+<rect x="80" y="24" width="360" height="86" rx="10" fill="#141413" stroke="#C9C5B9"/><text x="260.0" y="60" font-size="23" font-weight="600" fill="#FAF9F5">1 · Analyzer</text><text x="260.0" y="89" font-size="18" fill="#E7E4DA">Find responsible parts · active</text>
+<path d="M260 110V146" fill="none" stroke="#5E5D59" stroke-width="2" marker-end="url(#a)"/>
+<rect x="80" y="148" width="360" height="86" rx="10" fill="#F0EEE6" stroke="#C9C5B9"/><text x="260.0" y="184" font-size="23" font-weight="600" fill="#141413">2 · Modifier</text><text x="260.0" y="213" font-size="18" fill="#5E5D59">Constrained update · proposed</text>
+<path d="M260 234V270" fill="none" stroke="#5E5D59" stroke-width="2" marker-end="url(#a)"/>
+<rect x="80" y="272" width="360" height="86" rx="10" fill="#F0EEE6" stroke="#C9C5B9"/><text x="260.0" y="308" font-size="23" font-weight="600" fill="#141413">3 · Monitor</text><text x="260.0" y="337" font-size="18" fill="#5E5D59">Test new and old skills · proposed</text>
+<path d="M260 358V388H135V438" fill="none" stroke="#5E5D59" stroke-width="2" marker-end="url(#a)"/>
+<text x="170" y="416" font-size="18" fill="#5E5D59">passes</text>
+<path d="M260 358V388H385V438" fill="none" stroke="#5E5D59" stroke-width="2" marker-end="url(#a)"/>
+<text x="350" y="416" font-size="18" fill="#5E5D59">fails</text>
+<rect x="30" y="440" width="210" height="86" rx="10" fill="#F0EEE6" stroke="#C9C5B9"/><text x="135.0" y="476" font-size="23" font-weight="600" fill="#141413">Commit</text><text x="135.0" y="505" font-size="18" fill="#5E5D59">Keep the update</text>
+<rect x="280" y="440" width="210" height="86" rx="10" fill="#F0EEE6" stroke="#C9C5B9"/><text x="385.0" y="476" font-size="23" font-weight="600" fill="#141413">4 · Rollback</text><text x="385.0" y="505" font-size="18" fill="#5E5D59">Restore checkpoint</text>
+</svg>

@@ -107,13 +107,9 @@ $$\text{restoration} = \frac{\text{patched} - \text{corrupted}}{\text{clean} - \
 
 ## Framework
 
-```mermaid
-flowchart LR
-    A["1 · Analyzer<br/>find responsible parts<br/><b>active</b>"] --> M["2 · Modifier<br/>constrained update<br/>proposed"]
-    M --> O["3 · Monitor<br/>test new and old skills<br/>proposed"]
-    O -->|passes| C["Commit update"]
-    O -->|fails| R["4 · Rollback<br/>restore checkpoint<br/>proposed"]
-```
+<p align="center">
+  <img src="Website/framework.svg" width="460" alt="Framework: 1 Analyzer (active), 2 Modifier (proposed), 3 Monitor (proposed). If tests pass, commit the update. If they fail, 4 Rollback restores the old checkpoint.">
+</p>
 
 <details>
 <summary><b>Guardrails</b></summary>
