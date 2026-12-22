@@ -89,6 +89,8 @@
     }
 
     /* Heatmap 12x12 grid & cell styling (explicit rules independent of arbitrary-class escaping) */
+    #filesAllRow[hidden] { display: none; }
+
     #heatmapGrid,
     .hm-axis-grid {
       display: grid;
@@ -224,6 +226,11 @@
       flex-direction: column;
       justify-content: center;
     }
+    /* Desktop: video box and abstract card end at the same height (video is never cropped) */
+    @media (min-width: 1024px) {
+      .hero-video { display: flex; flex-direction: column; }
+      .hero-video video { flex: 1 1 0; min-height: 0; aspect-ratio: auto !important; object-fit: contain; }
+    }
     @media print {
       .hero-fit { min-height: 0; display: block; }
     }
@@ -247,9 +254,9 @@
            class="text-ink hover:underline underline-offset-4 font-medium">
           GitHub ↗
         </a>
-        <button id="printBtn" type="button"
+        <button id="filesBtn" type="button"
                 class="no-print px-2.5 py-1 rounded border border-hairline bg-oat-soft hover:bg-oat text-ink transition-colors cursor-pointer">
-          Print / PDF
+          Downloads
         </button>
       </div>
     </div>
@@ -260,11 +267,9 @@
     <!-- =================================================================== -->
     <!-- HERO SECTION (ASYMMETRIC EDITORIAL SPLIT)                           -->
     <!-- =================================================================== -->
-    <section class="hero-fit py-12 sm:py-16 lg:py-20 border-b border-hairline">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-        <!-- Left Column: Title, Author, Resource Pills -->
-        <div class="lg:col-span-7 space-y-5">
+    <section class="hero-fit py-8 sm:py-10 border-b border-hairline">
+      <!-- Publication header: title, authors, links -->
+        <div class="space-y-3 mb-7">
           <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-subtle flex items-center gap-2">
             <span class="inline-block w-2 h-2 rounded-full bg-sage"></span>
             Research Focus · Mechanistic Interpretability &amp; Continual Learning
@@ -312,19 +317,30 @@
           </div>
         </div>
 
-        <!-- Right Column: Oat-Tinted Abstract Card -->
-        <aside class="lg:col-span-5 bg-oat border border-hairline rounded-lg p-6 sm:p-7 space-y-3.5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+        <!-- Left: Abstract -->
+        <aside class="lg:col-span-5 bg-oat border border-hairline rounded-lg p-5 sm:p-6 space-y-3">
           <div class="flex items-center justify-between border-b border-hairline pb-2.5">
             <span class="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-muted font-medium">Abstract</span>
             <span class="font-mono text-[10px] tracking-[0.06em] uppercase px-2 py-0.5 rounded bg-ink text-ivory">Phase 1 Active</span>
           </div>
-          <p class="text-sm sm:text-[14.5px] leading-[1.68] text-ink/90">
+          <p class="text-sm leading-[1.65] text-ink/90">
             Conventional fine-tuning updates parameters across a language model, frequently overwriting computations that support previously learned tasks (<span class="italic">catastrophic forgetting</span>). Conversely, retrieval and external memory (RAG) supply new context without integrating knowledge into the model's parameterized computation.
           </p>
-          <p class="text-sm sm:text-[14.5px] leading-[1.68] text-ink/90">
+          <p class="text-sm leading-[1.65] text-ink/90">
             This project investigates an evidence-driven localization workflow—beginning with a reproducible <strong class="font-medium text-ink">Phase 1 validation</strong> of activation patching on GPT-2-small's Indirect Object Identification (IOI) circuit—to establish whether causal component identification can guide selective, regression-protected model updates.
           </p>
         </aside>
+
+        <!-- Right: Video summary -->
+        <figure class="no-print hero-video lg:col-span-7">
+          <!-- Abstract video: put abstract.mp4 next to index.html -->
+          <video class="w-full rounded-lg border border-hairline bg-ink" style="aspect-ratio:16/9"
+                 autoplay muted loop playsinline controls preload="auto" aria-label="Video summary of the research abstract">
+            <source src="abstract.mp4" type="video/mp4" onerror="const f=this.closest('figure');f.style.display='none';f.previousElementSibling.style.gridColumn='1/-1'" />
+          </video>
+        </figure>
 
       </div>
     </section>
@@ -577,7 +593,7 @@
             <div>
               <h3 class="font-serif text-lg font-medium text-ink">Circuit Component Localization Summary</h3>
               <p id="tableMeta" class="font-mono text-[11px] text-ink-subtle tabular mt-0.5">
-                Top 15 heads by |score| · 14/15 matched in report · L9H6 (-0.0592) in top 15
+                Top 15 heads by |score| · 15/15 in published circuit · L9H6 sign is negative (-0.0592)
               </p>
             </div>
           </div>
@@ -603,7 +619,7 @@
           <div class="p-4 bg-oat border-t border-hairline">
             <div class="font-mono text-[10px] uppercase tracking-wider text-ink-subtle mb-1">Key Finding</div>
             <p id="keyFindingText" class="text-xs sm:text-[13px] text-ink/90 leading-relaxed">
-              Scaling to 150 counterbalanced prompts (40 single-token names, ABB &amp; ABA orders) reinforces the exact IOI circuit: early Duplicate Token (L3H0) and Induction (L5H5, L6H9) heads feed S-Inhibition heads (L8H6, L8H10, L7H9, L7H3), which steer late Name Movers (L9H9, L10H0) and Negative Name Movers (L10H7, L11H10).
+              Scaling to 150 counterbalanced prompts (40 single-token names, ABB &amp; ABA orders) recovers 6 of the 7 head categories in the published IOI circuit (Previous Token heads are not in the top 15): early Duplicate Token (L3H0) and Induction (L5H5, L6H9) heads feed S-Inhibition heads (L8H6, L8H10, L7H9, L7H3), which steer late Name Movers (L9H9, L10H0) and Negative Name Movers (L10H7, L11H10).
             </p>
           </div>
         </div>
@@ -708,7 +724,7 @@ with torch.no_grad():
             <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-ink text-ivory font-medium">Active · Validated</span>
           </div>
           <h3 class="font-serif text-base font-medium text-ink mb-1">IOI Activation Patching</h3>
-          <p class="text-xs text-ink-muted leading-relaxed">GPT-2-small 144-head sweeps across 6 &amp; 150 counterbalanced prompts; recovers published circuit across all 6 roles.</p>
+          <p class="text-xs text-ink-muted leading-relaxed">GPT-2-small 144-head sweeps across 6 &amp; 150 counterbalanced prompts; recovers 6 of the 7 published head categories.</p>
         </div>
 
         <div class="bg-oat-soft border border-hairline rounded-lg p-4 print-break-avoid">
@@ -765,7 +781,7 @@ with torch.no_grad():
           </div>
           <ul class="space-y-2 text-xs sm:text-[13px] text-ink-muted leading-relaxed list-disc pl-4">
             <li>Activation patching causally locates specific internal heads responsible for a well-defined behaviour in GPT-2-small.</li>
-            <li>Independently reproduces the published IOI circuit across all six functional head categories on both 6-prompt and 150-prompt counterbalanced runs.</li>
+            <li>Independently reproduces the published IOI circuit across six of its seven head categories (Previous Token heads not recovered) on both 6-prompt and 150-prompt counterbalanced runs.</li>
             <li>Confirms that corruption design must disrupt the exact signal a component tracks, or real components will be under-reported.</li>
           </ul>
         </div>
@@ -879,6 +895,36 @@ with torch.no_grad():
     </div>
   </footer>
 
+  <!-- Downloads popup -->
+  <dialog id="filesDialog" aria-labelledby="filesTitle" class="bg-ivory text-ink border border-hairline rounded-lg" style="width:min(92vw,32rem)">
+    <div class="px-5 py-4 bg-oat-soft border-b border-hairline flex items-center justify-between gap-3">
+      <h2 id="filesTitle" class="font-serif text-lg font-medium">Downloads</h2>
+      <button id="filesClose" type="button" aria-label="Close" class="font-mono text-sm px-2 py-1 rounded border border-hairline bg-white hover:bg-oat">✕</button>
+    </div>
+    <div class="p-5">
+      <p id="filesStatus" class="text-sm text-ink-muted"></p>
+      <label id="filesAllRow" class="flex items-center gap-2 text-xs font-mono pb-2.5 border-b border-hairline" hidden>
+        <input id="filesAll" type="checkbox" /> Select all
+      </label>
+      <div id="filesList" class="divide-y divide-hairline overflow-x-auto" style="max-height:50vh;overflow-y:auto"></div>
+      <div class="mt-4 text-right">
+        <button id="filesGet" type="button" disabled class="font-mono text-xs px-3.5 py-2 rounded-md bg-ink text-ivory" style="opacity:.4">Download selected</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PDF viewer popup -->
+  <dialog id="pdfDialog" aria-labelledby="pdfTitle" class="bg-ivory text-ink border border-hairline rounded-lg overflow-hidden" style="width:min(96vw,60rem);height:92vh;max-height:92vh">
+    <div class="flex flex-col h-full">
+      <div class="px-4 py-2.5 bg-oat-soft border-b border-hairline flex items-center gap-3">
+        <h2 id="pdfTitle" class="font-serif text-base font-medium flex-1" style="overflow-wrap:anywhere"></h2>
+        <a id="pdfSave" class="font-mono text-xs px-2.5 py-1 rounded border border-hairline bg-white hover:bg-oat" download>Download</a>
+        <button id="pdfClose" type="button" aria-label="Close" class="font-mono text-sm px-2 py-1 rounded border border-hairline bg-white hover:bg-oat">✕</button>
+      </div>
+      <iframe id="pdfFrame" title="PDF preview" class="flex-1 w-full bg-white"></iframe>
+    </div>
+  </dialog>
+
   <!-- ===================================================================== -->
   <!-- INTERACTIVE DATA & SCRIPT (ZERO EXTERNAL JS DEPENDENCIES)             -->
   <!-- ===================================================================== -->
@@ -916,8 +962,8 @@ with torch.no_grad():
           badge: 'N = 150',
           subtitle: 'Normalized logit-diff restoration across 150 counterbalanced IOI prompts (all positions patched).',
           caption: 'Figure 1. All-position activation patching on GPT-2-small across 150 counterbalanced prompts (40 single-token names, ABB & ABA order).',
-          tableMeta: 'Top 15 heads by |score| · 14/15 matched in report · L9H6 (-0.0592) in top 15',
-          finding: 'Scaling to 150 counterbalanced prompts (40 single-token names, ABB & ABA orders) reinforces the exact IOI circuit: early Duplicate Token (L3H0) and Induction (L5H5, L6H9) heads feed S-Inhibition heads (L8H6, L8H10, L7H9, L7H3), which steer late Name Movers (L9H9, L10H0) and Negative Name Movers (L10H7, L11H10).',
+          tableMeta: 'Top 15 heads by |score| · 15/15 in published circuit · L9H6 sign is negative (-0.0592)',
+          finding: 'Scaling to 150 counterbalanced prompts (40 single-token names, ABB & ABA orders) recovers 6 of the 7 head categories in the published IOI circuit (Previous Token heads are not in the top 15): early Duplicate Token (L3H0) and Induction (L5H5, L6H9) heads feed S-Inhibition heads (L8H6, L8H10, L7H9, L7H3), which steer late Name Movers (L9H9, L10H0) and Negative Name Movers (L10H7, L11H10).',
           heads: [
             [10, 7, -0.5284], [5, 5, 0.2980], [8, 6, 0.2724], [11, 10, -0.2610], [8, 10, 0.2483],
             [7, 9, 0.2311], [9, 9, 0.1684], [3, 0, 0.1253], [11, 2, -0.1067], [7, 3, 0.1056],
@@ -929,7 +975,7 @@ with torch.no_grad():
           subtitle: 'Normalized logit-diff restoration across 6 corrected sentence pairs (all positions patched — PDF Report).',
           caption: 'Figure 2. All-position activation patching on 6 swapped-repetition pairs documented in the Phase 1 validation report.',
           tableMeta: 'Top 15 heads by |score| · 14/15 matched to Wang et al. (2022)',
-          finding: 'Across the 6 corrected pairs in the Phase 1 PDF report, 14 of the top 15 heads match Wang et al. (2022) across all six published role categories. Only L6H0 (+0.0502) falls outside the published circuit—and disappears once scaled to 150 counterbalanced prompts.',
+          finding: 'Across the 6 corrected pairs in the Phase 1 PDF report, 14 of the top 15 heads match Wang et al. (2022) covering six of the paper’s seven head categories. Only L6H0 (+0.0502) falls outside the published circuit—and disappears once scaled to 150 counterbalanced prompts.',
           heads: [
             [10, 7, -0.4376], [8, 6, 0.3352], [5, 5, 0.3155], [8, 10, 0.3102], [9, 9, 0.2607],
             [7, 9, 0.2238], [11, 10, -0.2107], [3, 0, 0.1387], [6, 9, 0.1387], [7, 3, 0.1303],
@@ -1405,7 +1451,125 @@ with torch.no_grad():
         copyText(document.getElementById('bibtexBlock').textContent, this, 'Copy BibTeX');
       });
 
-      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      // ---------------------------------------------------------------------
+      // 7. DOWNLOADS POPUP
+      // Lists every file in Website/downloads/ on GitHub, so new files show
+      // up automatically after you push them.
+      // ---------------------------------------------------------------------
+      const FOLDER = 'downloads';
+      const LIST_URL = 'https://api.github.com/repos/Aryan7391/Continual-Learning-llm-Research/contents/Website/' + FOLDER;
+      const dlg = document.getElementById('filesDialog');
+      const list = document.getElementById('filesList');
+      const status = document.getElementById('filesStatus');
+      const all = document.getElementById('filesAll');
+      const allRow = document.getElementById('filesAllRow');
+      const getBtn = document.getElementById('filesGet');
+      let loaded = false;
+
+      const boxes = () => Array.from(list.querySelectorAll('input'));
+      function syncButton() {
+        const n = boxes().filter(b => b.checked).length;
+        getBtn.disabled = n === 0;
+        getBtn.style.opacity = n ? '1' : '.4';
+        all.checked = n > 0 && n === boxes().length;
+      }
+
+      const pdfDlg = document.getElementById('pdfDialog');
+      const pdfFrame = document.getElementById('pdfFrame');
+      function viewPdf(fileName) {
+        const url = FOLDER + '/' + encodeURIComponent(fileName);
+        // Many phones cannot show a PDF inside a page, so open it in a new tab there
+        if (navigator.pdfViewerEnabled === false) { window.open(url, '_blank', 'noopener'); return; }
+        document.getElementById('pdfTitle').textContent = fileName;
+        const save = document.getElementById('pdfSave');
+        save.href = url;
+        save.download = fileName;
+        pdfFrame.src = url;
+        pdfDlg.showModal();
+      }
+      document.getElementById('pdfClose').addEventListener('click', () => pdfDlg.close());
+      pdfDlg.addEventListener('click', e => { if (e.target === pdfDlg) pdfDlg.close(); });
+      pdfDlg.addEventListener('close', () => pdfFrame.removeAttribute('src'));
+
+      // Local testing (VS Code Live Server): read the folder on your computer.
+      // Live site: read the folder on GitHub.
+      const IS_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+
+      async function localFiles() {
+        const base = new URL(FOLDER + '/', location.href);
+        const res = await fetch(base, { headers: { Accept: 'text/html' } });
+        if (res.status === 404) return [];
+        if (!res.ok) throw new Error(res.status);
+        const page = new DOMParser().parseFromString(await res.text(), 'text/html');
+        const names = Array.from(page.querySelectorAll('a[href]'))
+          .map(a => new URL(a.getAttribute('href'), base).pathname)
+          .filter(path => path.startsWith(base.pathname))
+          .map(path => decodeURIComponent(path.slice(base.pathname.length)))
+          .filter(n => n && !n.includes('/') && n.includes('.') && !n.startsWith('.'));
+        return [...new Set(names)].map(n => ({ type: 'file', name: n }));
+      }
+
+      async function githubFiles() {
+        const res = await fetch(LIST_URL);
+        if (res.status === 404) return [];
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      }
+
+      async function loadFiles() {
+        status.textContent = 'Loading files…';
+        try {
+          const items = await (IS_LOCAL ? localFiles() : githubFiles());
+          const files = items.filter(f => f.type === 'file' && !f.name.startsWith('.'));
+          list.innerHTML = '';
+          files.forEach(f => {
+            const row = document.createElement('label');
+            row.className = 'flex items-center gap-3 py-2.5 text-sm cursor-pointer';
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.value = f.name;
+            box.addEventListener('change', syncButton);
+            const isPdf = /\.pdf$/i.test(f.name);
+            const name = document.createElement(isPdf ? 'button' : 'span');
+            name.className = isPdf ? 'flex-1 text-left hover:underline underline-offset-4' : 'flex-1';
+            name.textContent = f.name;
+            if (isPdf) {
+              name.type = 'button';
+              name.title = 'View ' + f.name;
+              name.addEventListener('click', () => viewPdf(f.name));
+            }
+            const size = document.createElement('span');
+            size.className = 'font-mono text-[11px] text-ink-subtle whitespace-nowrap';
+            size.textContent = f.size === undefined ? '' : f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
+            row.append(box, name, size);
+            list.appendChild(row);
+          });
+          status.textContent = files.length ? '' : 'No files yet.';
+          allRow.hidden = !files.length;
+          loaded = !IS_LOCAL; // locally, re-read every time so new files show up
+          syncButton();
+        } catch (e) {
+          status.textContent = 'Could not load the file list. Please try again later.';
+        }
+      }
+
+      document.getElementById('filesBtn').addEventListener('click', () => {
+        dlg.showModal();
+        if (!loaded) loadFiles();
+      });
+      document.getElementById('filesClose').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      all.addEventListener('change', () => { boxes().forEach(b => { b.checked = all.checked; }); syncButton(); });
+      getBtn.addEventListener('click', () => {
+        boxes().filter(b => b.checked).forEach((b, i) => setTimeout(() => {
+          const link = document.createElement('a');
+          link.href = FOLDER + '/' + encodeURIComponent(b.value);
+          link.download = b.value;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        }, i * 400));
+      });
     })();
   </script>
 </body>
