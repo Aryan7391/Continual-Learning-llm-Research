@@ -1,56 +1,51 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Website/logo-dark.png">
+  <img src="Website/logo.png" alt="Project logo" width="140">
+</picture>
+
 # Continual Learning in Large Language Models
 
-**Causal Identification of Behaviour-Associated Components and a Path Towards Selective Model Updating**
+**Causal identification of behaviour-associated components and a path towards selective model updating**
 
-[![Live Research Page](https://img.shields.io/badge/Research_Page-Live_on_Vercel-141413?style=flat-square)](https://continual-learning-llm-research-web.vercel.app/)
-[![Status](https://img.shields.io/badge/Status-Phase_1_Validated-4D774E?style=flat-square)](#research-roadmap)
-[![Model](https://img.shields.io/badge/Model-GPT--2--small_(124M)-3A76A8?style=flat-square)](#phase-1-ioi-circuit-validation)
-[![Framework](https://img.shields.io/badge/Library-TransformerLens_<4.0-C85A3F?style=flat-square)](#reproducing-phase-1)
+[![Live page](https://img.shields.io/badge/Live_Research_Page-Open-141413?style=for-the-badge)](https://continual-learning-llm-research-web.vercel.app/)
+[![Report](https://img.shields.io/badge/Phase_1_Report-PDF-C85A3F?style=for-the-badge)](Website/downloads/IOI_Circuit_Validation_Paper.pdf)
+[![Open in Colab](https://img.shields.io/badge/Notebook-Open_in_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Aryan7391/Continual-Learning-llm-Research/blob/main/Phase_1_Identification/gpt_2_small/ps_1_gpt_2_small_150prompts.ipynb)
+[![Video](https://img.shields.io/badge/Abstract-Video-3A76A8?style=for-the-badge)](Website/abstract.mp4)
 
-**Author:** Aryan Chand (`Aryan7391`)  
-**Live Page:** [https://continual-learning-llm-research-web.vercel.app/](https://continual-learning-llm-research-web.vercel.app/)
+**Aryan Chand** (`Aryan7391`) · MCA Final-Year Research Project · Birla Global University
+
+[Overview](#overview) · [Results](#phase-1-results) · [Framework](#framework) · [Roadmap](#roadmap) · [Reproduce](#reproduce-phase-1) · [Cite](#citation)
+
+</div>
 
 ---
 
 ## Overview
 
-Conventional fine-tuning updates parameters across a language model, frequently overwriting computations that support previously learned tasks (*catastrophic forgetting*). Conversely, retrieval and external memory (RAG) supply new context without integrating knowledge into the model's parameterized computation.
+Fine-tuning a language model can overwrite what it already knows (**catastrophic forgetting**). Retrieval (RAG) adds new context but does not change the model's weights.
 
-This project investigates an evidence-driven localization workflow—beginning with a reproducible **Phase 1 validation** of activation patching on GPT-2-small's Indirect Object Identification (IOI) circuit—to establish whether causal component identification can guide selective, regression-protected model updates.
+This project asks: **can we find the parts of a model responsible for a behaviour, and then update only what is needed?**
 
----
+> [!IMPORTANT]
+> Only **Phase 1 (localization)** is done. It validates the method on a known circuit. It does not yet edit weights or reduce forgetting.
 
-## System Architecture
+## Phase 1 results
 
-The project is organized around a four-stage closed-loop framework that separates causal localization from parameter modification and regression verification:
+Activation patching on all **144 attention heads** of GPT-2-small, on the Indirect Object Identification (IOI) task.
 
-| Stage | Component | Status | Responsibility |
-| :--- | :--- | :--- | :--- |
-| **01** | **Analyzer** | **Active · Phase 1** | Runs activation patching (`blocks.{L}.attn.hook_z`), causal tracing, path patching, and SAEs to rank layers, heads, and features with reproducible intervention logs. |
-| **02** | **Modifier** | Proposed | Applies a restricted parameter delta ($\Delta W$) or small versioned update module while saving a pre-update checkpoint and edit diff. Cannot self-approve its own edit. |
-| **03** | **Monitor** | Proposed | Evaluates both target-task improvement and a separate prior-capability retention suite against pre-declared regression thresholds. |
-| **04** | **Rollback** | Proposed | Commits passing updates to a versioned audit trail or deterministically restores the saved checkpoint when forgetting exceeds tolerance. |
+| | 6 prompt pairs | 150 prompt pairs |
+| :--- | :---: | :---: |
+| Top 15 heads found in the published circuit | **14 / 15** | **15 / 15** |
+| Published head categories recovered | 6 of 7 | 6 of 7 |
 
-### Scientific Guardrails
-* **An activation is not a weight:** Activation patching demonstrates that replacing an internal activation causally shifts output under a defined prompt distribution; parameter-level claims require direct parameter interventions (Phase 3). No one-to-one mapping from facts to single neurons is assumed.
-* **Strict separation of duties:** The Analyzer never silently modifies weights, and the Modifier cannot self-approve edits.
+**Previous Token heads**, the seventh category in [Wang et al.](https://arxiv.org/abs/2211.00593), do not appear in the top 15.
 
----
+<details>
+<summary><b>📊 Top 15 heads (150 prompts, all positions)</b></summary>
 
-## Phase 1: IOI Circuit Validation
-
-Phase 1 validates causal activation patching across all **144 attention heads** ($12\text{ layers} \times 12\text{ heads}$) of GPT-2-small on the Indirect Object Identification (IOI) task, progressing from 6 hand-written sentence pairs to **150 counterbalanced prompts** across 40 verified single-token names (ABB and ABA name orders).
-
-### Experimental Setup
-* **Model:** `gpt2-small` (124M parameters, 12L × 12H)
-* **Library:** `transformer_lens<4.0`
-* **Patch Hook:** `blocks.{L}.attn.hook_z` (all token positions patched)
-* **Hardware:** Google Colab T4 GPU
-* **Baseline Logit Difference:** Clean `+3.3616` · Corrupted `-2.4787`
-* **Metric:** Normalized Logit-Diff Restoration:
-  $$\text{restoration} = \frac{\text{patched\_diff} - \text{corrupted\_diff}}{\text{clean\_diff} - \text{corrupted\_diff}}$$
-
-### Top Localized Attention Heads (150 Counterbalanced Prompts · All Positions)
+<br>
 
 | Rank | Head | $\Delta$ Restoration | Published Role (Wang et al., 2022) |
 | :---: | :---: | :---: | :--- |
@@ -67,58 +62,101 @@ Phase 1 validates causal activation patching across all **144 attention heads** 
 | 11 | `L10H0` | `+0.1049` | Name Mover |
 | 12 | `L9H7` | `+0.0994` | Backup Name Mover |
 | 13 | `L6H9` | `+0.0902` | Induction |
-| 14 | `L9H6` | `-0.0592` | Name Mover *(slight negative sign under all-position patching)* |
+| 14 | `L9H6` | `-0.0592` | Name Mover *(negative score, unexpected)* |
 | 15 | `L10H10` | `+0.0581` | Backup Name Mover |
 
-> **Key Note:** On the 6-prompt report run, `L6H0` (`+0.0502`, unlisted in Wang et al.) appeared at rank 15 (`14/15` matched). Scaling to 150 counterbalanced prompts drops `L6H0` out of the top 15 and brings `L9H6` (`-0.0592`) into the top 15 across all six functional head categories.
+On the 6-prompt run, `L6H0` (`+0.0502`) was the one head outside the published circuit. It drops out with 150 prompts.
 
-### Methodology Lesson: Corruption Design
-* **Corrected Design (Swapped Repetition):** Swapping which name repeats (`"...John gave a drink to ___"` vs. `"...Mary gave a drink to ___"`) disrupts the repetition signal, exposing S-Inhibition, Induction, and Duplicate Token heads.
-* **Superseded Design (3rd-Name Swap):** Introducing a third name (`"Mary and John"` $\rightarrow$ `"Alice and John"`) kept `John` as the repeating subject in both runs, hiding early- and mid-layer circuit heads.
+</details>
 
----
+<details>
+<summary><b>⚙️ Experimental setup</b></summary>
 
-## Scope Boundaries
+- **Model:** `gpt2-small` (124M parameters, 12 layers × 12 heads)
+- **Library:** `transformer_lens<4.0`
+- **Patch hook:** `blocks.{L}.attn.hook_z`
+- **Hardware:** Google Colab T4 GPU
+- **Data:** 40 single-token names, 15 templates, 75/75 split on which listed name is correct
+- **Example logit difference (first prompt pair):** clean `+3.3616`, corrupted `-2.4787`
 
-### What Phase 1 Demonstrates
-* Activation patching causally locates specific internal heads responsible for a well-defined behaviour in GPT-2-small.
-* Independently reproduces the published IOI circuit across all six functional head categories on both 6-prompt and 150-prompt counterbalanced runs.
-* Confirms that corruption design must disrupt the exact signal a component tracks, or real components will be under-reported.
+$$\text{restoration} = \frac{\text{patched} - \text{corrupted}}{\text{clean} - \text{corrupted}}$$
 
-### What Phase 1 Does Not Yet Claim
-* Does not yet discover an unmapped circuit—IOI serves as a known ground-truth check of the localization pipeline.
-* Does not yet demonstrate weight editing, new knowledge acquisition, or catastrophic forgetting reduction (Modifier, Monitor, and Rollback remain future phases).
-* Does not yet benchmark against the full standardized MIB leaderboard split or run per-token position-resolved sweeps.
+</details>
 
----
+<details>
+<summary><b>🧪 Methodology lesson: corruption design matters</b></summary>
 
-## Research Roadmap
+<br>
 
-| Phase | Milestone | Status |
-| :---: | :--- | :--- |
-| **Phase 0** | Preparation, literature matrix, pinned `transformer_lens<4.0` setup | Completed |
-| **Phase 1** | GPT-2-small 144-head IOI activation patching (6 & 150 prompts) | **Active · Validated** |
-| **Phase 2** | Official MIB benchmark split, position-resolved patching, causal tracing, path patching, SAEs | Next |
-| **Phase 3** | Parameter-level causal validation (bridging activations to direct weight ablations) | Planned |
-| **Phase 4** | Modifier prototype (constrained selective update + saved checkpoint & diff) | Planned |
-| **Phase 5** | Monitor & Rollback loop (target vs. retention suites + deterministic revert) | Planned |
-| **Phase 6** | Sequential Task A $\rightarrow$ Task B evaluation, ablations, and MCA thesis draft | Planned |
+| Design | Change in the corrupted prompt | Effect |
+| :--- | :--- | :--- |
+| **Superseded** | Add a third name (`Mary and John` → `Alice and John`) | `John` still repeats, so repetition-tracking heads stay hidden |
+| **Corrected** | Swap which name repeats (`John gave` → `Mary gave`) | S-Inhibition, Induction and Duplicate Token heads appear |
 
----
+</details>
 
-## Reproducing Phase 1
+<details>
+<summary><b>🚧 Limitations</b></summary>
 
-1. Install the pinned dependency in a Python / Google Colab (T4 GPU) environment:
-   ```bash
-   pip install "transformer_lens<4.0" torch
-   ```
-2. Run the 150-prompt counterbalanced patching notebook (`ps_1_gpt_2_small_150prompts.ipynb`), which scans `blocks.{L}.attn.hook_z` across all 12 layers and 12 heads and logs normalized logit-diff restoration scores.
+- A replication of a published circuit, not a new discovery.
+- Only `hook_z` was patched; no query/key/value or MLP patching.
+- No position-by-position analysis.
+- The official MIB benchmark split was not used.
 
----
+</details>
+
+## Framework
+
+```mermaid
+flowchart LR
+    A["1 · Analyzer<br/>find responsible parts<br/><b>active</b>"] --> M["2 · Modifier<br/>constrained update<br/>proposed"]
+    M --> O["3 · Monitor<br/>test new and old skills<br/>proposed"]
+    O -->|passes| C["Commit update"]
+    O -->|fails| R["4 · Rollback<br/>restore checkpoint<br/>proposed"]
+```
+
+<details>
+<summary><b>Guardrails</b></summary>
+
+- **An activation is not a weight.** Claims about parameters need direct parameter experiments (Phase 3).
+- **Separation of duties.** The Analyzer never changes weights, and the Modifier cannot approve its own edit.
+
+</details>
+
+## Roadmap
+
+- [x] **Phase 0:** literature review and setup
+- [x] **Phase 1:** IOI activation patching (6 and 150 prompts)
+- [ ] **Phase 2:** MIB benchmark, position-resolved and path patching, SAEs *(next)*
+- [ ] **Phase 3:** parameter-level validation
+- [ ] **Phase 4:** Modifier prototype
+- [ ] **Phase 5:** Monitor and Rollback loop
+- [ ] **Phase 6:** Task A → Task B evaluation and thesis draft
+
+## Reproduce Phase 1
+
+Click **Open in Colab** above, choose a **T4 GPU** runtime, then **Run all**. Or install locally:
+
+```bash
+pip install "transformer_lens<4.0" einops torch matplotlib
+```
+
+<details>
+<summary><b>📁 Repository contents</b></summary>
+
+| Path | Contents |
+| :--- | :--- |
+| [`Phase_1_Identification/gpt_2_small/`](Phase_1_Identification/gpt_2_small/) | Phase 1 notebooks, script and earlier report |
+| [`Website/`](Website/) | Research page, video and downloads |
+| [`research_papers_reference_list.html`](research_papers_reference_list.html) | Reading list |
+| [`LICENSE`](LICENSE) | License |
+
+</details>
 
 ## Citation
 
-If you reference this working project or interactive research page, please cite:
+<details>
+<summary><b>BibTeX</b></summary>
 
 ```bibtex
 @misc{chand2026continual,
@@ -128,10 +166,12 @@ If you reference this working project or interactive research page, please cite:
   month        = {December},
   institution  = {Birla Global University},
   note         = {MCA Final-Year Research Project (Working Version 1.0, Phase 1 IOI Validation)},
-  url          = {https://continual-learning-llm-7391.vercel.app/}
+  url          = {https://continual-learning-llm-research-web.vercel.app/}
 }
 ```
 
+</details>
+
 ---
 
-*— Aryan7391*
+<div align="center"><i>— Aryan7391</i></div>
