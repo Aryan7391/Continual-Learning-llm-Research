@@ -9,7 +9,7 @@
 
 **Causal identification of behaviour-associated components and a path towards selective model updating**
 
-[![Live page](https://img.shields.io/badge/Live_Research_Page-Open-141413?style=for-the-badge)](https://continual-learning-llm-research-web.vercel.app/)
+[![Live page](https://img.shields.io/badge/Live_Research_Page-Open-141413?style=for-the-badge)](https://aryan7391.github.io/Continual-Learning-llm-Research/)
 [![Report](https://img.shields.io/badge/Phase_1_Report-PDF-C85A3F?style=for-the-badge)](Website/downloads/IOI_Circuit_Validation_Paper.pdf)
 [![Open in Colab](https://img.shields.io/badge/Notebook-Open_in_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Aryan7391/Continual-Learning-llm-Research/blob/main/Phase_1_Identification/gpt_2_small/ps_1_gpt_2_small_150prompts.ipynb)
 [![Video](https://img.shields.io/badge/Abstract-Video-3A76A8?style=for-the-badge)](Website/abstract.mp4)
@@ -166,7 +166,7 @@ pip install "transformer_lens<4.0" einops torch matplotlib
   month        = {December},
   institution  = {Birla Global University},
   note         = {MCA Final-Year Research Project (Working Version 1.0, Phase 1 IOI Validation)},
-  url          = {https://continual-learning-llm-research-web.vercel.app/}
+  url          = {https://aryan7391.github.io/Continual-Learning-llm-Research/}
 }
 ```
 
