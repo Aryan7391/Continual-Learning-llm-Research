@@ -2,7 +2,7 @@
 
 **Causal Identification of Behaviour-Associated Components and a Path Towards Selective Model Updating**
 
-[![Live Research Page](https://img.shields.io/badge/Research_Page-Live_on_Vercel-141413?style=flat-square)](https://continual-learning-llm-7391.vercel.app/)
+[![Live Research Page](https://img.shields.io/badge/Research_Page-Live_on_Vercel-141413?style=flat-square)](https://continual-learning-llm-research-web.vercel.app/)
 [![Status](https://img.shields.io/badge/Status-Phase_1_Validated-4D774E?style=flat-square)](#research-roadmap)
 [![Model](https://img.shields.io/badge/Model-GPT--2--small_(124M)-3A76A8?style=flat-square)](#phase-1-ioi-circuit-validation)
 [![Framework](https://img.shields.io/badge/Library-TransformerLens_<4.0-C85A3F?style=flat-square)](#reproducing-phase-1)
