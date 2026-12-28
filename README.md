@@ -40,8 +40,7 @@ Activation patching on all **144 attention heads** of GPT-2-small, on the Indire
 | Top 15 heads found in the published circuit | **14 / 15** | **15 / 15** |
 | Published head categories recovered | 6 of 7 | 6 of 7 |
 
-**Previous Token heads**, the seventh category in <a href="https://arxiv.org" target="_blank" rel="noopener noreferrer">Wang et al.</a>, do not appear in the top 15.
-
+**Previous Token heads**, the seventh category in [Wang et al.](https://arxiv.org/abs/2211.00593), do not appear in the top 15. in this line
 <details>
 <summary><b>📊 Top 15 heads (150 prompts, all positions)</b></summary>
 
