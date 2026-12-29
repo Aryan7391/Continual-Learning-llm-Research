@@ -16,7 +16,7 @@
 
 **Aryan Chand** (`Aryan7391`) · MCA Final-Year Research Project · Birla Global University
 
-[Overview](#overview) · [Results](#phase-1-results) · [Framework](#framework) · [Roadmap](#roadmap) · [Reproduce](#reproduce-phase-1) · [Cite](#citation)
+[Overview](#overview) · [Results](#phase-1-results) · [Qwen](#qwen25-05b-results-early) · [Framework](#framework) · [Roadmap](#roadmap) · [Reproduce](#reproduce-phase-1) · [Cite](#citation)
 
 </div>
 
@@ -29,7 +29,7 @@ Fine-tuning a language model can overwrite what it already knows (**catastrophic
 This project asks: **can we find the parts of a model responsible for a behaviour, and then update only what is needed?**
 
 > [!IMPORTANT]
-> Only **Phase 1 (localization)** is done. It validates the method on a known circuit. It does not yet edit weights or reduce forgetting.
+> The work so far is about **localization**: finding which parts matter and how they connect. It does not yet edit weights or reduce forgetting.
 
 ## Phase 1 results
 
@@ -40,7 +40,8 @@ Activation patching on all **144 attention heads** of GPT-2-small, on the Indire
 | Top 15 heads found in the published circuit | **14 / 15** | **15 / 15** |
 | Published head categories recovered | 6 of 7 | 6 of 7 |
 
-**Previous Token heads**, the seventh category in [Wang et al.](https://arxiv.org/abs/2211.00593), do not appear in the top 15. in this line
+**Previous Token heads**, the seventh category in [Wang et al.](https://arxiv.org/abs/2211.00593), do not appear in the top 15.
+
 <details>
 <summary><b>📊 Top 15 heads (150 prompts, all positions)</b></summary>
 
@@ -104,6 +105,34 @@ $$\text{restoration} = \frac{\text{patched} - \text{corrupted}}{\text{clean} - \
 
 </details>
 
+## Qwen2.5-0.5B results (early)
+
+The same patching method, applied to `Qwen/Qwen2.5-0.5B` (24 layers, 14 heads each). For maths and facts, a set of 8 parts (heads and MLPs) was picked on a few prompts, then tested **unchanged** on new prompts.
+
+| New prompts | Pairs | Recovered by 8 parts | Left if muted | Random 8: recovered / left |
+| :--- | :---: | :---: | :---: | :---: |
+| Maths | 19 | **97%** | **5%** | 7% / 76% |
+| Simple facts | 15 | **78%** | **26%** | 1% / 89% |
+
+**Path patching** (direct links between the 8 parts, last position; a link counts at 5% or more):
+
+| | Links found | Links among random parts | Pattern |
+| :--- | :---: | :---: | :--- |
+| Maths | 14 of 35 | 1 of 36 | Mostly a chain from head `16.8` through MLPs 16-20; MLP 20 has the strongest link to the answer (61%) |
+| Simple facts | 4 of 32 | 0 of 36 | Parts feed the answer side by side (`21.6`, MLP 21, `21.1`, MLP 20) |
+
+<details>
+<summary><b>🚧 Limitations</b></summary>
+
+- One small model, fewer than 20 pairs per task.
+- The facts filter was changed after the first run (only 1 pair survived it). The parts and pass mark were not changed.
+- Only maths and facts were tested on new prompts, not names, logic or grammar.
+- It does not show where a single fact is stored, or that knowledge can be added without forgetting.
+
+</details>
+
+Full numbers: [results document](Phase_1_Identification/Qwen_2.5_0.5B/test_2/Qwen2.5-0.5B_domain_results.md).
+
 ## Framework
 
 <p align="center">
@@ -122,7 +151,7 @@ $$\text{restoration} = \frac{\text{patched} - \text{corrupted}}{\text{clean} - \
 
 - [x] **Phase 0:** literature review and setup
 - [x] **Phase 1:** IOI activation patching (6 and 150 prompts)
-- [ ] **Phase 2:** MIB benchmark, position-resolved and path patching, SAEs *(next)*
+- [ ] **Phase 2:** MIB benchmark, position-resolved and path patching, SAEs *(in progress: first path patching done on Qwen2.5-0.5B)*
 - [ ] **Phase 3:** parameter-level validation
 - [ ] **Phase 4:** Modifier prototype
 - [ ] **Phase 5:** Monitor and Rollback loop
@@ -130,11 +159,17 @@ $$\text{restoration} = \frac{\text{patched} - \text{corrupted}}{\text{clean} - \
 
 ## Reproduce Phase 1
 
+**GPT-2-small (IOI)**
+
 Click **Open in Colab** above, choose a **T4 GPU** runtime, then **Run all**. Or install locally:
 
 ```bash
 pip install "transformer_lens<4.0" einops torch matplotlib
 ```
+
+**Qwen2.5-0.5B**
+
+Run [`qwen-test-3.ipynb`](Phase_1_Identification/Qwen_2.5_0.5B/test_2/qwen-test-3.ipynb) on a T4 GPU, then paste the two cells from [`path_patching_cells.py`](Phase_1_Identification/Qwen_2.5_0.5B/test_2/path_patching_cells.py) into the same session.
 
 <details>
 <summary><b>📁 Repository contents</b></summary>
@@ -142,6 +177,8 @@ pip install "transformer_lens<4.0" einops torch matplotlib
 | Path | Contents |
 | :--- | :--- |
 | [`Phase_1_Identification/gpt_2_small/`](Phase_1_Identification/gpt_2_small/) | Phase 1 notebooks, script and earlier report |
+| [`Phase_1_Identification/Qwen_2.5_0.5B/test_1/`](Phase_1_Identification/Qwen_2.5_0.5B/test_1/) | Qwen domain patching, switch-off and top-8 sets |
+| [`Phase_1_Identification/Qwen_2.5_0.5B/test_2/`](Phase_1_Identification/Qwen_2.5_0.5B/test_2/) | Fresh-prompt test, path patching and results |
 | [`Website/`](Website/) | Research page, video and downloads |
 | [`research_papers_reference_list.html`](research_papers_reference_list.html) | Reading list |
 | [`LICENSE`](LICENSE) | License |
