@@ -1,4 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,tb=$('#theme'),label=()=>tb.textContent=root.dataset.theme=='dark'?'☀ Light':'☾ Dark';label();
+tb.onclick=()=>{const t=root.dataset.theme=='dark'?'light':'dark';root.dataset.theme=t;label();try{localStorage.setItem('theme',t)}catch(e){}if(parent!==window)parent.postMessage({theme:t},'*')};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function press(group,el){group.forEach(b=>b.setAttribute('aria-pressed',b===el))}
 function setBar(id,v){$('#'+id).style.width=Math.max(0,Math.min(100,v))+'%'}
